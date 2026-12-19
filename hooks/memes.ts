@@ -341,7 +341,7 @@ export const MEMES: readonly string[] = [
   'The Cellar Master said it needs time.\nIt’s a cellar. Everything needs time.',
   'The Cellar Master’s cologne: oak, with notes of wet floor.',
   'Never race the Cellar Master to the last barrel.',
-  'The Cellar Master spits out good wine.\nI have questions.',
+  'The Cellar Master spits out puree.\nI have questions.',
   'The Cellar Master calls it topping up.\nI call it snack time.',
   'The Cellar Master knows every barrel by name.\nKevin is leaking.',
   'It’s always chilly where the Cellar Master works.\nBring a sweater. Or be a bear.',

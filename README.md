@@ -10,8 +10,8 @@ He also reads over your shoulder and makes a remark about some of your requests.
 (@@@@)____(@@@@)
  \  (o)  (o)  /
   \   :::   /
- /   (_)    \
-(____Gutsy___)
+  |   (_)   |
+  (__Gutsy__)
 ```
 
 ## Install

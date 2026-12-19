@@ -291,5 +291,5 @@ test('the house rules hold for every line', () => {
     expect(/[™®]/.test(line)).toBe(false)
     if (/octagon/i.test(line)) expect(/not an octagon/i.test(line)).toBe(true)
   }
-  expect(ART.join('\n').includes('(____Gutsy___)')).toBe(true)
+  expect(ART.join('\n').includes('  (__Gutsy__)')).toBe(true)
 })

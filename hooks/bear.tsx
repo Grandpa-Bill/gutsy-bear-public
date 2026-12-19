@@ -8,8 +8,8 @@ export const ART = [
   '(@@@@)____(@@@@)',
   ' \\  (o)  (o)  /',
   '  \\   :::   /',
-  ' /   (_)    \\',
-  '(____Gutsy___)',
+  '  |   (_)   |',
+  '  (__Gutsy__)',
 ] as const
 
 // Parts with a colour of their own; the rest takes the bear's. Only the pupils
