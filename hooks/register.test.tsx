@@ -19,7 +19,7 @@ import {
   translation,
   withWord,
 } from './remark'
-import { VOICE_COMMAND, asInput } from './voice'
+import { VOICE_COMMAND, asInput, mouthFor } from './voice'
 
 const cell = (
   surface: 'terminal' | 'desktop',
@@ -89,7 +89,7 @@ test('he has white eyes and a yellow nose, and the drawing is unchanged', async 
     const painted = (color: string) =>
       texts.filter(t => t.props.color === color).map(t => t.text)
     expect(painted('#FFFFFF')).toEqual(['o', 'o'])
-    expect(painted('#E8B008')).toEqual([':::'])
+    expect(painted('#E8B008')).toEqual(['.:::.', ':', ':'])
     expect(painted('#800020')).toEqual([...ART])
     await ui.unmount()
   }
@@ -341,6 +341,71 @@ test('he answers every time somebody writes his name', async ($, on) => {
   expect(await call('Gutsy?')).toEqual([])
   expect(asked.length).toBe(before)
   await ui.unmount()
+})
+
+test('his mouth moves only while he is heard, as the sound does', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const moves = '___--_-__--_-___'
+  let marks = [`mouth:${moves.slice(0, 5)}`, `${moves.slice(5)}\r\n`]
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('audio.speak', () => ({ value: { via: 'system' as const } }))
+  on('process.spawn', async function* () {
+    for (const text of marks) {
+      yield { stream: 'stdout' as const, text }
+    }
+    return { value: { code: marks.length > 0 ? 0 : 1, signal: null } }
+  })
+  await $.session.start(START)
+
+  for (const surface of ['terminal', 'desktop'] as const) {
+    marks = [`mouth:${moves.slice(0, 5)}`, `${moves.slice(5)}\r\n`]
+    const ui = await $.ui.mount(cell(surface))
+    const watch = async (looks: number) => {
+      let seen = ''
+      for (let i = 0; i < looks; i += 1) {
+        await ui.advance(80)
+        const lines = (await ui.findAll({ type: 'Text', in: 'bear' })).map(t => t.text)
+        const lips = lines.find(t => /\([-_]\)/.test(t)) ?? ''
+        expect(lines.includes(lips.replace('(-)', '(_)'))).toBe(lips.includes('(_)'))
+        seen += lips.includes('(-)') ? '-' : '_'
+      }
+      return seen
+    }
+    const poke = async () => {
+      await $.command.run(typed(''))
+      await clock.advance(10)
+    }
+
+    // Seen but not heard: his mouth stays shut.
+    await $.command.run(typed('voice off'))
+    await poke()
+    expect(await watch(40)).toBe('_'.repeat(40))
+
+    await $.command.run(typed('voice on'))
+    await clock.advance(5000)
+    await watch(30)
+    await poke()
+    const shut = (seen: string) => seen.replace(/^_+|_+$/g, '')
+    expect(shut(await watch(40))).toBe(shut(moves))
+    // Twice in a row works, and turning him off mid-line shuts it.
+    await poke()
+    await watch(4)
+    await $.command.run(typed('voice off'))
+    expect((await watch(20)).slice(1)).toBe('_'.repeat(19))
+
+    // With a computer's plain voice, he keeps time by syllables.
+    marks = []
+    await $.command.run(typed('voice on'))
+    expect(shut(await watch(60))).toBe(shut(mouthFor('Hello.\nI am Gutsy Bear.')))
+
+    // And still for someone who asked for less motion.
+    await ui.setMotionReduced(true)
+    await poke()
+    expect(await watch(40)).toBe('_'.repeat(40))
+    await ui.unmount()
+  }
 })
 
 test('he speaks only once his voice is on, and only if there is one', async ($, on) => {
@@ -629,5 +694,5 @@ test('the house rules hold for every line', () => {
     expect(/[™®]/.test(line)).toBe(false)
     if (/octagon/i.test(line)) expect(/not an octagon/i.test(line)).toBe(true)
   }
-  expect(ART.join('\n').includes('  (__Gutsy__)')).toBe(true)
+  expect(ART.join('\n').includes('   \\_Gutsy_/\n     \\___/')).toBe(true)
 })

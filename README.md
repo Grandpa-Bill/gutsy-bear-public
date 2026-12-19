@@ -11,9 +11,10 @@ He is one of Trout Creek Momma's children, so mind your peaches.
  /@\       /@\
 (@@@)_____(@@@)
  \  (o) (o)  /
-  \   :::   /
-  |   (_)   |
-  (__Gutsy__)
+  \  .:::.  /
+  |  :(_):  |
+   \_Gutsy_/
+     \___/
 ```
 
 ## Install
@@ -45,7 +46,7 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 | Write or dictate "Gutsy" anywhere in a message | He answers, every time. Claude still gets your message as usual. |
 | `/bear off` and `/bear on` | Hibernate and wake up |
 | `/bear quiet` and `/bear chatty` | Stop and restart his remarks on your requests. He still answers a poke, and his name with a ready-made line. |
-| `/bear voice on` and `/bear voice off` | Say his lines out loud too. On Windows he has a gruff voice of his own; elsewhere he borrows the computer's. Off to start with. |
+| `/bear voice on` and `/bear voice off` | Say his lines out loud too. On Windows he has a gruff voice of his own; elsewhere he borrows the computer's. His mouth moves as he talks. Off to start with. |
 | `/bear bright` and `/bear burgundy` | A lighter colour for dark backgrounds, and back |
 | `/bear list` | Every joke he knows |
 

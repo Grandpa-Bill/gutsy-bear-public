@@ -24,14 +24,14 @@ import {
   withWord,
 } from './remark'
 import type { LocalWord } from './remark'
-import { VOICE_COMMAND, asInput } from './voice'
+import { MOUTH, MOUTH_MS, VOICE_COMMAND, asInput, mouthFor } from './voice'
 
 const BURGUNDY = '#800020'
 // The same hue, lifted, for anyone on a dark background (`/bear bright`).
 const BRIGHT = '#D9486E'
 
 const BEAR_COLUMNS = 17
-const BEAR_ROWS = 7
+const BEAR_ROWS = 8
 const BUBBLE_COLUMNS = 34
 // With less room than this to his left, the bubble goes above him instead.
 const MIN_BUBBLE_COLUMNS = 20
@@ -53,6 +53,10 @@ const HELLO = 'Hello.\nI am Gutsy Bear.'
 const FROM_PERSON = ['composer', 'bridge', 'sdk', 'unclassified']
 
 const bubble = atom({ plugin: 'gutsy-bear', key: 'bubble' } as const, null)
+const mouth = atom({ plugin: 'gutsy-bear', key: 'mouth' } as const, {
+  id: 0,
+  moves: '',
+})
 const isHidden = atom({ plugin: 'gutsy-bear', key: 'isHidden' } as const, false)
 const isQuiet = atom({ plugin: 'gutsy-bear', key: 'isQuiet' } as const, false)
 const isBright = atom({ plugin: 'gutsy-bear', key: 'isBright' } as const, false)
@@ -77,6 +81,19 @@ const pick = (lines: readonly string[]) =>
 
 let speech = new AbortController()
 
+// Moves his mouth, from now until the moves run out. No moves closes it.
+async function move($: EngineInterface, moves: string) {
+  const id = (await read($, mouth)).id + 1
+  await update($, mouth, () => ({ id, moves }))
+
+  if (moves !== '') {
+    // Forgotten once made, so he never makes them again when redrawn.
+    $.clock.after((moves.length + 5) * MOUTH_MS, () => {
+      void update($, mouth, now => (now.id === id ? { id, moves: '' } : now))
+    })
+  }
+}
+
 // His own gruff voice, which needs Windows. Resolves to whether it worked.
 async function growl($: EngineInterface, text: string, signal: AbortSignal) {
   try {
@@ -87,11 +104,24 @@ async function growl($: EngineInterface, text: string, signal: AbortSignal) {
     // Ending the stream ends the child, and so the sound.
     signal.addEventListener('abort', () => void child.return?.(undefined as never))
 
+    let printed = ''
+    let isMoving = false
+
     for (;;) {
       const piece = await child.next()
 
       if (piece.done === true) {
         return piece.value?.code === 0
+      }
+
+      if (piece.value.stream === 'stdout' && !isMoving && !signal.aborted) {
+        printed += piece.value.text
+        const moves = MOUTH.exec(printed)?.[1]
+
+        if (moves !== undefined) {
+          isMoving = true
+          await move($, moves)
+        }
       }
     }
   } catch {
@@ -106,6 +136,7 @@ async function speak($: EngineInterface, text: string) {
   const mine = new AbortController()
   speech = mine
   $.clock.after(SPEECH_TIMEOUT_MS, () => mine.abort())
+  await move($, '')
 
   if (await growl($, text, mine.signal)) {
     return !mine.signal.aborted
@@ -116,10 +147,15 @@ async function speak($: EngineInterface, text: string) {
   }
 
   try {
+    await move($, mouthFor(text))
     await $.audio.speak(text.replace(/\s+/g, ' '), { signal: mine.signal })
 
     return true
   } catch {
+    if (!mine.signal.aborted) {
+      await move($, '')
+    }
+
     return false
   }
 }
@@ -241,6 +277,7 @@ export const register: Register = on => {
     const voice = (await $.store.get('hasVoice')) === true
     await update($, hasVoice, () => voice)
     await update($, bubble, () => null)
+    await move($, '')
 
     return next(e)
   })
@@ -255,6 +292,7 @@ export const register: Register = on => {
 
       if (hidden) {
         speech.abort()
+        await move($, '')
       }
 
       return {
@@ -283,6 +321,7 @@ export const register: Register = on => {
 
       if (isOff) {
         speech.abort()
+        await move($, '')
       }
 
       await $.store.set('hasVoice', isHeard)
@@ -429,6 +468,7 @@ export const register: Register = on => {
 
     const { Box, Client, Text } = $.ui.resolve(e)
     const said = await read($, bubble)
+    const lips = await read($, mouth)
     const color = (await read($, isBright)) ? BRIGHT : BURGUNDY
     // Beside the message box where there is a gutter for him; on narrow
     // windows he sits on top of it instead.
@@ -462,7 +502,7 @@ export const register: Register = on => {
           <Client
             key="bear"
             module="./bear.tsx"
-            props={{ color }}
+            props={{ color, mouth: lips }}
             width={BEAR_COLUMNS}
             height={BEAR_ROWS}
           />

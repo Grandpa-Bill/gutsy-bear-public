@@ -72,6 +72,28 @@ public static class GutsyBear {
     for (int i = (int)(quiet / Slow); i < Rate / 1000.0 * pauseMs; i++) made.Add(0);
   }
 
+  // His mouth, a mark every 80 ms: open where he is louder than just around it,
+  // which is on the vowels, and never open for long.
+  public static string Mouth() {
+    int tick = Rate * 80 / 1000, n = made.Count / tick, open = 0;
+    var loud = new double[n];
+    double peak = 0;
+    for (int i = 0; i < n; i++) {
+      for (int k = 0; k < tick; k++) loud[i] += made[i * tick + k] * made[i * tick + k] / tick;
+      loud[i] = System.Math.Sqrt(loud[i]);
+      peak = System.Math.Max(peak, loud[i]);
+    }
+    var marks = new System.Text.StringBuilder();
+    for (int i = 0; i < n; i++) {
+      double near = 0; int count = 0;
+      for (int k = System.Math.Max(0, i - 2); k <= System.Math.Min(n - 1, i + 2); k++) { near += loud[k]; count++; }
+      bool isOpen = loud[i] > 0.15 * peak && loud[i] > 0.95 * near / count && open < 3;
+      open = isOpen ? open + 1 : 0;
+      marks.Append((char)(isOpen ? 45 : 95));
+    }
+    return marks.ToString();
+  }
+
   public static System.IO.MemoryStream Wav() {
     int size = made.Count * 2;
     var wav = new System.IO.MemoryStream();
@@ -111,7 +133,11 @@ foreach ($line in $lines) {
 }
 $voice.Dispose()
 $wav = [GutsyBear]::Wav()
-(New-Object System.Media.SoundPlayer($wav)).PlaySync()
+$player = New-Object System.Media.SoundPlayer($wav)
+$player.Load()
+[Console]::Out.WriteLine('mouth:' + [GutsyBear]::Mouth())
+[Console]::Out.Flush()
+$player.PlaySync()
 `
 
 export const VOICE_COMMAND = [
@@ -140,11 +166,24 @@ const asSpoken = (line: string) =>
     word => SPOKEN[word.toLowerCase()] ?? word,
   )
 
+// What the script prints as the sound starts: '-' is open, '_' is closed.
+export const MOUTH = /mouth:([-_]+)\s/
+export const MOUTH_MS = 80
+
+const pieces = (text: string) =>
+  text.split(/\n|(?<=[.!?])\s+(?=["“‘A-Z0-9])/)
+
+// A mouth for a voice that does not say how it moves: a flap a syllable or so.
+export const mouthFor = (text: string) =>
+  pieces(text)
+    .map(piece => '--_'.repeat(piece.match(/[aeiouy]+/gi)?.length ?? 1))
+    .join('_____')
+
 // One entry a sentence or line, as he pauses after each: longer after a full
 // stop. In plain ASCII, whatever the console's own encoding is.
 export const asInput = (text: string) =>
   JSON.stringify(
-    text.split(/\n|(?<=[.!?])\s+(?=["“‘A-Z0-9])/).map(asSpoken),
+    pieces(text).map(asSpoken),
   ).replace(
     /[\u0080-\uffff]/g,
     c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
