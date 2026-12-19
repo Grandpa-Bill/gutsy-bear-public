@@ -1,0 +1,11 @@
+{
+  "name": "gutsy-bear-public",
+  "owner": { "name": "Grandpa-Bill" },
+  "plugins": [
+    {
+      "name": "gutsy-bear",
+      "source": "./",
+      "description": "Gutsy Bear sits beside the message box. Poke him for a joke."
+    }
+  ]
+}
