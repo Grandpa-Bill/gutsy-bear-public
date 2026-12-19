@@ -5,12 +5,13 @@ Poke him and he tells you a joke about grapes, sauce, gladiators or bear life.
 He also reads over your shoulder and makes a remark about some of your requests.
 
 ```
- .@@.      .@@.
+  __        __
+ /  \      /  \
 (@@@@)____(@@@@)
  \  (o)  (o)  /
   \   :::   /
  /   (_)    \
-(____Gutsy____)
+(____Gutsy___)
 ```
 
 ## Install

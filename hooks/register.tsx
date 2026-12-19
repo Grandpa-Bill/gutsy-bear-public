@@ -9,7 +9,7 @@ const BURGUNDY = '#800020'
 const BRIGHT = '#D9486E'
 
 const BEAR_COLUMNS = 17
-const BEAR_ROWS = 6
+const BEAR_ROWS = 7
 const BUBBLE_COLUMNS = 34
 // With less room than this to his left, the bubble goes above him instead.
 const MIN_BUBBLE_COLUMNS = 20

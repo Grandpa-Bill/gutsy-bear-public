@@ -63,6 +63,59 @@ for (const surface of ['terminal', 'desktop'] as const) {
   })
 }
 
+test('he has white eyes and a yellow nose, and the drawing is unchanged', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const ui = await $.ui.mount(cell(surface))
+    const texts = await ui.findAll({ type: 'Text', in: 'bear' })
+    const painted = (color: string) =>
+      texts.filter(t => t.props.color === color).map(t => t.text)
+    expect(painted('#FFFFFF')).toEqual(['o', 'o'])
+    expect(painted('#E8B008')).toEqual([':::'])
+    expect(painted('#800020')).toEqual([...ART])
+    await ui.unmount()
+  }
+})
+
+test('he blinks for 0.2 seconds, every 5 to 10 seconds', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const ui = await $.ui.mount(cell(surface))
+    const eyes = async () =>
+      (await ui.findAll({ type: 'Text', in: 'bear' }))
+        .filter(t => t.props.color === '#FFFFFF')
+        .map(t => t.text)
+        .join('')
+    const blinks: number[] = []
+    for (let ms = 100; ms <= 60_000; ms += 100) {
+      await ui.advance(100)
+      const now = await eyes()
+      expect(['oo', '  '].includes(now)).toBe(true)
+      if (now === '  ') {
+        blinks.push(ms)
+      }
+    }
+    // Each blink is seen at exactly two 0.1 second looks in a row.
+    const starts = blinks.filter(ms => !blinks.includes(ms - 100))
+    expect(blinks).toEqual(starts.flatMap(ms => [ms, ms + 100]))
+    expect(starts.length >= 5).toBe(true)
+    starts.forEach((ms, i) => {
+      const gap = ms - (starts[i - 1] ?? 0)
+      expect(gap >= 5000 && gap <= 10_000).toBe(true)
+    })
+
+    // Nor does he blink for someone who asked for less motion.
+    await ui.setMotionReduced(true)
+    for (let ms = 0; ms < 20_000; ms += 100) {
+      await ui.advance(100)
+      expect(await eyes()).toBe('oo')
+    }
+    await ui.unmount()
+  }
+})
+
 test('he still shows with no gutter beside the prompt', async ($, on) => {
   mock.clock(on)
   mock.store(on)
@@ -164,7 +217,7 @@ test('he remarks on some requests, and only the person\'s', async ($, on) => {
       expect(sent).toEqual({ text })
       await clock.advance(1000)
       const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
-      heard.push(...texts.filter(t => !ART.some(line => t.includes(line.trim()))))
+      heard.push(...texts.filter(t => !ART.join('\n').includes(t.trim())))
       await clock.advance(5 * 60_000)
     }
     return heard
@@ -238,5 +291,5 @@ test('the house rules hold for every line', () => {
     expect(/[™®]/.test(line)).toBe(false)
     if (/octagon/i.test(line)) expect(/not an octagon/i.test(line)).toBe(true)
   }
-  expect(ART.join('\n').includes('(____Gutsy____)')).toBe(true)
+  expect(ART.join('\n').includes('(____Gutsy___)')).toBe(true)
 })
