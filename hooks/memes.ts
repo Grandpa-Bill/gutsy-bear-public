@@ -61,12 +61,17 @@ export const MEMES: readonly string[] = [
   'That tickles.\nDo it again and I’m billing you.',
   'You poked the bear.\nThe bear has been crushed.',
 
-  // The co-op
+  // Co-op students
   'I’m looking for a co-op to hug.',
-  'Free hugs for co-ops.\nBring grapes.',
-  'I hugged a co-op once.\nNow I own one share and a hat.',
-  'Co-op: many growers, one hug.',
-  'It takes a co-op to raise a bear.',
+  'The co-op started Monday.\nBy Friday they ran the spreadsheet.',
+  'Co-op term: four months.\nCo-op coffee count: classified.',
+  'The co-op asked why we do it that way.\nNobody knew.',
+  'Our co-op fixed the printer.\nThey are never allowed to graduate.',
+  'Co-op’s first day: safety boots, hairnet, pomace.',
+  'The co-op’s résumé now says “pomace.”\nIn bold.',
+  'Be nice to the co-op.\nIn ten years you’ll report to them.',
+  'Co-op report due Friday.\nTitle: “What I Learned From a Bear.”',
+  'The co-op labelled every jar in the lab.\nCan we keep them?',
 
   // Pomace piles
   'I climbed a pomace pile today.\nBecause it was there.',
@@ -261,6 +266,92 @@ export const MEMES: readonly string[] = [
   'Roses are red, tomatoes are too.\nI finished the pot, there’s none left for you.',
   'Red sauce.\nRed grapes. Red paws. No witnesses.',
   'Double dipping?\nI’m a bear. I don’t know that rule.',
+
+  // The R&D Director
+  'The R&D Director said “interesting.”\nRun.',
+  'The R&D Director’s love language: a labelled sample.',
+  'The R&D Director tasted it twice.\nThat’s very good or very bad.',
+  'I asked the R&D Director for a yes.\nI got a protocol.',
+  'The R&D Director’s fridge: 40 jars, no lunch.',
+  'The R&D Director doesn’t guess.\nThe R&D Director runs a trial.',
+  '“Who ate Trial 12?”\nThe R&D Director is looking at me.',
+  'The R&D Director has three spoons.\nNever touch the middle one.',
+  'Never tell the R&D Director it “tastes fine.”',
+  'The R&D Director approved my nap.\nPending replication.',
+
+  // Supersales
+  'Supersales could sell sauce to a tomato.',
+  'Supersales doesn’t cold call.\nThe phone warms up first.',
+  'Supersales went out for coffee.\nCame back with a purchase order.',
+  'Supersales heard “maybe.”\nThe truck is already loaded.',
+  'Not all capes are visible.\nAsk Supersales.',
+  'Supersales has 40 tabs open and a deal in each one.',
+  'Supersales sold my lunch.\nGood margin, though.',
+  'Faster than a follow-up email!\nIt’s Supersales!',
+  'I asked Supersales for a hug.\nI got a hug and a quote.',
+  'Supersales knows your birthday, your dog’s name and your reorder date.',
+
+  // D' Boss
+  'D’ Boss said “quick question.”\nCancel lunch.',
+  'D’ Boss wants it on one page.\nIt is now a very small font.',
+  'D’ Boss asked for the short version.\n“Grapes.”',
+  'D’ Boss walked by.\nI have never looked so busy.',
+  'D’ Boss has an open door.\nI have an open fridge.',
+  'D’ Boss: “Where are we on this?”\nMe: “On the couch.”',
+  'D’ Boss wants the source.\nAnd the source’s source.',
+  'D’ Boss signed off.\nQuick, before anyone edits it.',
+  'I told D’ Boss I work like a bear.\nSee you in April.',
+  'There’s only one D’ Boss.\nThe bear just has better hair.',
+
+  // The Chief Scientist
+  'The Chief Scientist said “in theory.”\nStand back.',
+  'Ask the Chief Scientist for the time.\nLearn how clocks work.',
+  'The Chief Scientist has a hypothesis.\nI have a snack. We’re both testing.',
+  'The Chief Scientist’s short answer has 14 references.',
+  'The Chief Scientist smiled at a graph.\nIt’s a good day.',
+  '“It depends.”\nThe Chief Scientist, on everything.',
+  'The Chief Scientist needs a bigger sample.\nSo do I.',
+  'The Chief Scientist wrote on a napkin.\nThe napkin is now peer reviewed.',
+  'Correlation is not causation.\nThe Chief Scientist made me say that.',
+  'The Chief Scientist named a yeast after me.\nIt sleeps all winter.',
+
+  // The Cellar Master
+  'The Cellar Master can hear a barrel thinking.',
+  'The Cellar Master said it needs time.\nIt’s a cellar. Everything needs time.',
+  'The Cellar Master’s cologne: oak, with notes of wet floor.',
+  'Never race the Cellar Master to the last barrel.',
+  'The Cellar Master spits out good wine.\nI have questions.',
+  'The Cellar Master calls it topping up.\nI call it snack time.',
+  'The Cellar Master knows every barrel by name.\nKevin is leaking.',
+  'It’s always chilly where the Cellar Master works.\nBring a sweater. Or be a bear.',
+  'The Cellar Master guards the wine.\nI guard the pomace. We nod.',
+  'I hibernated in the cellar.\nThe Cellar Master labelled me Reserve.',
+
+  // The Den Mother (admin and customer delivery)
+  'The Den Mother knows where everything is.\nIncluding you.',
+  'The Den Mother shipped it yesterday.\nYou only asked today.',
+  'Lost paperwork?\nThe Den Mother found it before you lost it.',
+  'The truck is late.\nThe Den Mother is on the phone. Pray for the truck.',
+  'Nobody leaves the den without a signed packing slip.\nThe Den Mother means it.',
+
+  // Green Shade (finance)
+  'Green Shade saw my snack receipts.\nAll 400 of them.',
+  'Green Shade can hear a rounding error from two valleys over.',
+  'I asked Green Shade for a bigger budget.\nOne of us laughed.',
+  'Green Shade says honey is not a capital expense.',
+  'It’s month end.\nDo not feed, poke or hug Green Shade.',
+
+  // Grandpa Bill
+  'Grandpa Bill isn’t napping.\nHe’s inspecting his eyelids for leaks.',
+  'Grandpa Bill’s nap schedule: yes.',
+  'Two nappers, one couch.\nGrandpa Bill called it first.',
+  'Grandpa Bill went for a bike ride.\nThe hills have filed a complaint.',
+  'Grandpa Bill’s bike route: downhill, bakery, downhill.',
+  '“Dad, are you wearing your helmet?”\nGrandpa Bill: “Define wearing.”',
+  'Grandpa Bill doesn’t need phone reminders.\nHe has daughters.',
+  '“Dad, drink some water.”\nGrandpa Bill: “There’s water in wine.”',
+  'Real, or just AI?\nGrandpa Bill says poke it and see.',
+  'Grandpa Bill is real.\nThe bear is AI. The naps are very real.',
 ]
 
 export type Topic = { name: string; words: RegExp; lines: readonly string[] }
