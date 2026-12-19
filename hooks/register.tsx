@@ -30,7 +30,7 @@ const BURGUNDY = '#800020'
 // The same hue, lifted, for anyone on a dark background (`/bear bright`).
 const BRIGHT = '#D9486E'
 
-const BEAR_COLUMNS = 17
+const BEAR_COLUMNS = 19
 const BEAR_ROWS = 8
 const BUBBLE_COLUMNS = 34
 // With less room than this to his left, the bubble goes above him instead.

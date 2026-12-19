@@ -6,14 +6,14 @@ import { MOUTH_MS } from './voice'
 // A poke makes him wiggle a column side to side, now and then he blinks, and his
 // mouth moves while he is heard.
 export const ART = [
-  '  _         _',
-  ' /@\\       /@\\',
-  '(@@@)_____(@@@)',
-  ' \\  (o) (o)  /',
-  '  \\  .:::.  /',
-  '  |  :(_):  |',
-  '   \\_Gutsy_/',
-  '     \\___/',
+  '  _           _',
+  ' /@\\         /@\\',
+  '(@@@)_______(@@@)',
+  ' \\   (o) (o)   /',
+  '  \\   .:::.   /',
+  '  |   :(_):   |',
+  '   \\__Gutsy__/',
+  '     \\_____/',
 ] as const
 
 // Parts with a colour of their own; the rest takes the bear's. Only the pupils
@@ -95,7 +95,7 @@ export default function Bear(props: Props, surface: ClientSurface<State>) {
   const isOpen = !surface.isMotionReduced && surface.state?.isOpen
 
   return (
-    <Box flexDirection="column" width={17} height={ART.length}>
+    <Box flexDirection="column" width={19} height={ART.length}>
       {ART.map(line => (
         <Text color={props.color} bold wrap="truncate">
           {pad}

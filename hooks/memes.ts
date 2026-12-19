@@ -3,27 +3,27 @@
 
 export const MEMES: readonly string[] = [
   // Classic memes
-  'One does not simply\nthrow away good pomace.',
+  'One does not simply\nthrow away good crush.',
   'Landfill? Nah.\nLasagna sauce? Now we’re talking.',
   '*points at grape skins*\n“Are these leftovers?”\nNo. They’re ingredients.',
   '*sodium at 40% DV*\n“This is fine.”\nIt is not fine.',
   'Small brain: drink the wine.\nGalaxy brain: eat what’s left.',
   'The best part of the wine is what the winery throws out.\nChange my mind.',
   'Button 1: less salt.\nButton 2: same taste.\n*Crush presses both*',
-  '“Wait, it’s all pomace?”\n“Always has been.”',
+  '“Wait, it’s all crush?”\n“Always has been.”',
   '“You put GRAPE SKINS in the sauce?!”\nBear: “You had seconds.”',
   'Cut the sodium.\nNobody noticed.\n*fist pump*',
   'I don’t always eat ketchup.\nBut when I do, it’s been to wine country.',
-  'Nobody:\nAbsolutely nobody:\nMe: pomace is skins AND seeds!',
+  'Nobody:\nAbsolutely nobody:\nMe: crush is skins AND seeds!',
   '“Mom, can we get salt?”\n“We have salt at home.”\nSalt at home: way too much salt.',
-  'Keep calm and pass the pomace.',
+  'Keep calm and pass the puree.',
   'Not all heroes wear capes.\nSome wear grape skins.',
 
   // Food science
   'I’m not a sweetener.\nI’m a palate cleanser with ambition.',
   'I don’t bring the sweet.\nI bring the quiet so you can taste it.',
   'It’s a magnifying glass, not an octagon.\nYes, I’m fun at parties.',
-  'High in sodium?\nHigh in sugar?\nI’m just high in the Okanagan hills.',
+  'High in sodium?\nHigh in sugar?\nI’m just high in the Okanagan Valley.',
   'Postbiotic: the party’s over, but the good stuff stayed to help.',
   'Low pH. High standards.',
   'I’m not late.\nI’m fermenting.',
@@ -35,23 +35,23 @@ export const MEMES: readonly string[] = [
   'Buyer: “Love the nutrition!”\nAlso buyer: “What’s it cost?”\nEvery. Single. Time.',
   'Salt is cheap.\nThat’s how we got here.',
   'Waste not, want sauce.',
-  'Harvest: a few weeks of chaos, a full year of pomace puns.',
+  'Harvest: a few weeks of chaos, a full year of crush puns.',
   'Nice number.\nWhere’s the source?\n*stares in bear*',
   'Trade show math:\n1 sample = 4 napkins = 0 business cards.',
   '“Just circling back on this.”\n*circles twice, lies down*',
-  'The wine gets the medals.\nThe pomace gets the last laugh.',
+  'The wine gets the medals.\nThe crush gets the last laugh.',
 
   // Around the office
   'Will this generate revenue in the next 90 days?',
   'Will the R&D Director approve this?',
   'The Chief Scientist has a paper on this.\nThe Chief Scientist always has a paper.',
   'Ask Supersales.\nShe already did it.',
-  'D’ Boss: “Is that number real?”\nBear: “Define real.”',
+  'D’boss: “Is that number real?”\nBear: “Define real.”',
   'Is that number real,\nor AI real?',
   'TAM: huge.\nSAM: big.\nSOM: one guy in purchasing.',
   '“Can we get a free sample?”\nSix months later:\n“Can we get another free sample?”',
-  '“Got time for a quick call?”\n*45 minutes later*\n“So, what is pomace?”',
-  'Per my last email:\nPOMACE.',
+  '“Got time for a quick call?”\n*45 minutes later*\n“So, what is crush?”',
+  'Per my last email:\nCRUSH.',
   'R&D: “One more trial.”\nSales: “I already sold it.”',
   'Let’s circle back after harvest.\nIt is always harvest.',
   'Step 1: collect grape skins.\nStep 2: ???\nStep 3: sauce.',
@@ -63,7 +63,7 @@ export const MEMES: readonly string[] = [
   'Winery: “Please take it away.”\nBear: “Don’t mind if I do.”',
   'Purple hands?\nYou must work in R&D.',
   'Spilled Merlot on a white shirt?\nCongratulations on the new uniform.',
-  'Investor: “What’s your moat?”\nUs: “Have you SEEN the pomace pile?”',
+  'Investor: “What’s your moat?”\nUs: “Have you SEEN the crush pile?”',
   'Upcycled, not recycled.\nI have standards.',
 
   // When you poke the bear
@@ -88,23 +88,23 @@ export const MEMES: readonly string[] = [
   'Co-op term: four months.\nCo-op coffee count: classified.',
   'The co-op asked why we do it that way.\nNobody knew.',
   'Our co-op fixed the printer.\nThey are never allowed to graduate.',
-  'Co-op’s first day: safety boots, hairnet, pomace.',
-  'The co-op’s résumé now says “pomace.”\nIn bold.',
+  'Co-op’s first day: safety boots, hairnet, crush.',
+  'The co-op’s résumé now says “crush.”\nIn bold.',
   'Be nice to the co-op.\nIn ten years you’ll report to them.',
   'Co-op report due Friday.\nTitle: “What I Learned From a Bear.”',
   'The co-op labelled every jar in the lab.\nCan we keep them?',
 
-  // Pomace piles
-  'I climbed a pomace pile today.\nBecause it was there.',
+  // Crush piles
+  'I climbed a crush pile today.\nBecause it was there.',
   'Some bears see a mess.\nI see a mattress.',
-  'King of the pomace pile.\nUndefeated since October.',
+  'King of the crush pile.\nUndefeated since October.',
   'Do not disturb.\nI am in the pile.',
   'My pile.\nMy rules. No forklifts.',
   'One bear’s pile is another bear’s pantry.',
   'Who left a perfectly good pile unattended?',
   'The pile is steaming.\nSo am I. Spa day.',
   'I followed the fruit flies.\nThey have never lied to me.',
-  'Made a pomace angel.\nNo regrets.',
+  'Made a crush angel.\nNo regrets.',
   'Found my happy place.\nIt’s purple and it smells like Merlot.',
 
   // More pure bear
@@ -127,16 +127,16 @@ export const MEMES: readonly string[] = [
   'I put the “claws” in “indemnity clause.”',
   '100 memes?\nI’m going back to hibernation.',
 
-  // Pomace pride
-  'Pomace: because “grape leftovers” tested poorly.',
+  // Crush pride
+  'Crush: because “grape leftovers” tested poorly.',
   'I’m not waste.\nI’m pre-sauce.',
-  'Wine is just pomace’s opening act.',
+  'Wine is just the crush’s opening act.',
   'Behind every great wine is a pile of skins nobody thanked.',
   'One winery’s headache is another bear’s lunch.',
-  'Pomace happens.',
+  'Crush happens.',
   'Skins in the game.\nLiterally.',
   'Seeds: the part of the plan nobody reads.',
-  'Got pomace?',
+  'Got crush?',
   'Grape expectations.',
   'I came.\nI saw. I composted nothing.',
   'Born to be wine.\nRaised to be sauce.',
@@ -146,10 +146,10 @@ export const MEMES: readonly string[] = [
 
   // More classic memes
   'Brace yourselves.\nHarvest is coming.',
-  'Shut up and take my pomace!',
+  'Shut up and take my crush!',
   'Such ferment.\nMuch tannin. Wow.',
   'I can haz sauce?',
-  'Houston, we have a pomace.',
+  'Houston, we have a crush.',
   'May the ferment be with you.',
   'You shall not pass... without reading the label.',
   'These aren’t the grapes you’re looking for.\nThese are better.',
@@ -161,7 +161,7 @@ export const MEMES: readonly string[] = [
   'You can’t handle the tannins!',
   'Say hello to my little seeds.',
   'There’s no place like foam.\n*checks the fermenter*',
-  'Nobody puts pomace in the corner.',
+  'Nobody puts crush in the corner.',
   'Life is like a box of grapes.\nMostly skins by November.',
   'E.T. phone foam.',
   'I see red people.\nThey work in production.',
@@ -201,7 +201,7 @@ export const MEMES: readonly string[] = [
   'This meeting could have been a sauce.',
   'Let’s take this offline.\nAnd into the kitchen.',
   'Low-hanging fruit?\nWe prefer the stuff on the grass.',
-  'Our pipeline is full.\nIt’s pomace. Call a plumber.',
+  'Our pipeline is full.\nIt’s puree. Call a plumber.',
   '“We’ll circle back in Q1.”\nWhich year?',
   'They said they’d sleep on it.\nI hibernate. I respect it.',
   'The sample is in the mail.\nSo is the other sample.',
@@ -233,7 +233,7 @@ export const MEMES: readonly string[] = [
   'Sorry for all the flavour.\nVery Canadian of us.',
   'Four seasons: winter, blossom, wildly busy, and bottling.',
   'Came for the wine tour.\nStayed for the leftovers.',
-  'That’ll be a toonie.\nPomace puns aren’t free.',
+  'That’ll be a toonie.\nCrush puns aren’t free.',
 
   // Gladiator
   'Are you not entertained?\nAre you not marinated?',
@@ -257,9 +257,9 @@ export const MEMES: readonly string[] = [
   'Real gladiators read the label first.',
   'Toga: the original stretchy pants.',
   'The Colosseum: great seating, terrible parking.',
-  'Fought a pomace pile.\nThe crowd went mild.',
+  'Fought a crush pile.\nThe crowd went mild.',
   'Caesar had a salad.\nI have standards.',
-  'The emperor gave me a thumbs up.\nI gave him a napkin.',
+  'Caesar gave me a thumbs up.\nI gave him a napkin.',
   'Retired gladiator.\nWill fight for leftovers.',
 
   // Tomato sauce
@@ -313,17 +313,17 @@ export const MEMES: readonly string[] = [
   'I asked Supersales for a hug.\nI got a hug and a quote.',
   'Supersales knows your birthday, your dog’s name and your reorder date.',
 
-  // D' Boss
-  'D’ Boss said “quick question.”\nCancel lunch.',
-  'D’ Boss wants it on one page.\nIt is now a very small font.',
-  'D’ Boss asked for the short version.\n“Grapes.”',
-  'D’ Boss walked by.\nI have never looked so busy.',
-  'D’ Boss has an open door.\nI have an open fridge.',
-  'D’ Boss: “Where are we on this?”\nMe: “On the couch.”',
-  'D’ Boss wants the source.\nAnd the source’s source.',
-  'D’ Boss signed off.\nQuick, before anyone edits it.',
-  'I told D’ Boss I work like a bear.\nSee you in April.',
-  'There’s only one D’ Boss.\nThe bear just has better hair.',
+  // D'boss
+  'D’boss said “quick question.”\nCancel lunch.',
+  'D’boss wants it on one page.\nIt is now a very small font.',
+  'D’boss asked for the short version.\n“Grapes.”',
+  'D’boss walked by.\nI have never looked so busy.',
+  'D’boss has an open door.\nI have an open fridge.',
+  'D’boss: “Where are we on this?”\nMe: “On the couch.”',
+  'D’boss wants the source.\nAnd the source’s source.',
+  'D’boss signed off.\nQuick, before anyone edits it.',
+  'I told D’boss I work like a bear.\nSee you in April.',
+  'There’s only one D’boss.\nThe bear just has better hair.',
 
   // The Chief Scientist
   'The Chief Scientist said “in theory.”\nStand back.',
@@ -346,7 +346,7 @@ export const MEMES: readonly string[] = [
   'The Cellar Master calls it topping up.\nI call it snack time.',
   'The Cellar Master knows every barrel by name.\nKevin is leaking.',
   'It’s always chilly where the Cellar Master works.\nBring a sweater. Or be a bear.',
-  'The Cellar Master guards the wine.\nI guard the pomace. We nod.',
+  'The Cellar Master guards the wine.\nI guard the puree. We nod.',
   'I hibernated in the cellar.\nThe Cellar Master labelled me Reserve.',
 
   // The Den Mother (admin and customer delivery)
@@ -415,12 +415,12 @@ export const TOPICS: readonly Topic[] = [
   {
     name: 'grape',
     words: /\b(grapes?|wine\w*|pomace)\b/i,
-    lines: ['Did somebody say pomace?', 'Skins AND seeds.\nNever forget.'],
+    lines: ['Did somebody say crush?', 'Skins AND seeds.\nNever forget.'],
   },
   {
     name: 'email',
     words: /\b(e-?mails?|drafts?|letters?)\b/i,
-    lines: ['Say please.\nSay thanks.\nSay pomace.'],
+    lines: ['Say please.\nSay thanks.\nSay crush.'],
   },
 ]
 
@@ -431,7 +431,7 @@ export const CALLED: readonly string[] = [
   'That’s my name.\nIt’s on my feet.',
   'Present.\nMostly awake.',
   'One ear up.\nGo ahead.',
-  'Right here.\nNext to the pomace.',
+  'Right here.\nNext to the crush.',
   'Klahowya!\nPull up a stump.',
   'Skookum to hear from you.',
 ]

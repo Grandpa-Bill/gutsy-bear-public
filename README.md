@@ -7,14 +7,14 @@ Write "Gutsy" in a message and he answers.
 He is one of Trout Creek Momma's children, so mind your peaches.
 
 ```
-  _         _
- /@\       /@\
-(@@@)_____(@@@)
- \  (o) (o)  /
-  \  .:::.  /
-  |  :(_):  |
-   \_Gutsy_/
-     \___/
+  _           _
+ /@\         /@\
+(@@@)_______(@@@)
+ \   (o) (o)   /
+  \   .:::.   /
+  |   :(_):   |
+   \__Gutsy__/
+     \_____/
 ```
 
 ## Install

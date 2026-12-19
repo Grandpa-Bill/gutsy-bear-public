@@ -59,7 +59,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await $.session.start(START)
 
     const ui = await $.ui.mount(cell(surface))
-    expect(await ui.find({ type: 'Text', text: /pomace/ })).toBe(undefined)
+    expect(await ui.find({ type: 'Text', text: /crush/ })).toBe(undefined)
 
     const seen = new Set<string>()
     for (let i = 0; i < MEMES.length; i += 1) {
@@ -269,7 +269,7 @@ test('he answers every time somebody writes his name', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on)
   const asked: string[] = []
-  let text: string | null = 'Yes? I was counting pomace.'
+  let text: string | null = 'Yes? I was counting crush.'
   on('command.register', () => ({ value: { command: 'bear' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('prompt.submit', (_, e) => ({ text: e.text }))
@@ -319,7 +319,7 @@ test('he answers every time somebody writes his name', async ($, on) => {
 
   for (const request of ['Gutsy', 'gutsy?', 'Hi GUTSY!', 'ask Gutsy, pw hunter2']) {
     for (let i = 0; i < 5; i += 1) {
-      expect(await call(request)).toEqual(['Yes? I was counting pomace.'])
+      expect(await call(request)).toEqual(['Yes? I was counting crush.'])
     }
   }
   expect(asked.length).toBe(20)
@@ -694,5 +694,5 @@ test('the house rules hold for every line', () => {
     expect(/[™®]/.test(line)).toBe(false)
     if (/octagon/i.test(line)) expect(/not an octagon/i.test(line)).toBe(true)
   }
-  expect(ART.join('\n').includes('   \\_Gutsy_/\n     \\___/')).toBe(true)
+  expect(ART.join('\n').includes('   \\__Gutsy__/\n     \\_____/')).toBe(true)
 })
