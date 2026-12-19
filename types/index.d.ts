@@ -7,6 +7,7 @@ declare module 'claude-code' {
       isHidden: boolean
       isQuiet: boolean
       isBright: boolean
+      hasVoice: boolean
     }
   }
 }

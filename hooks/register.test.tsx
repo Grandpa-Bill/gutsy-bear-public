@@ -1,8 +1,25 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { ART } from './bear'
-import { MEMES, TOPICS } from './memes'
-import { tidy } from './remark'
+import {
+  CALLED,
+  CHIEF_LINES,
+  GENTLE,
+  LONG_TURN,
+  MEMES,
+  ROUGH_TURN,
+  TOPICS,
+} from './memes'
+import {
+  LOCAL_WORDS,
+  NAME,
+  VOICE,
+  asksOfChief,
+  tidy,
+  translation,
+  withWord,
+} from './remark'
+import { VOICE_COMMAND, asInput } from './voice'
 
 const cell = (
   surface: 'terminal' | 'desktop',
@@ -89,7 +106,8 @@ test('he blinks for 0.2 seconds, every 5 to 10 seconds', async ($, on) => {
         .map(t => t.text)
         .join('')
     const blinks: number[] = []
-    for (let ms = 100; ms <= 60_000; ms += 100) {
+    // One look past the minute, so a blink that starts right on it is seen whole.
+    for (let ms = 100; ms <= 60_100; ms += 100) {
       await ui.advance(100)
       const now = await eyes()
       expect(['oo', '  '].includes(now)).toBe(true)
@@ -247,6 +265,322 @@ test('he remarks on some requests, and only the person\'s', async ($, on) => {
   await ui.unmount()
 })
 
+test('he answers every time somebody writes his name', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const asked: string[] = []
+  let text: string | null = 'Yes? I was counting pomace.'
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('session.redact', (_, e) => ({
+    value: e.text.replace('hunter2', '[masked]'),
+  }))
+  on('model.complete', (_, e) => {
+    asked.push(e.prompt)
+
+    return {
+      value:
+        text !== null
+          ? { isAnswered: true as const, text, usage }
+          : {
+              isAnswered: false as const,
+              reason: 'api-error' as const,
+              status: 529,
+              error: 'overloaded' as const,
+              usage,
+            },
+    }
+  })
+  await $.session.start(START)
+  const ui = await $.ui.mount(cell('desktop'))
+
+  // With or without what a Chinook word in it means.
+  const isReadyMade = (line = '') =>
+    CALLED.includes(line.replace(/\n\(.*\)$/, ''))
+
+  // Sent a few seconds apart, well inside the rest he takes between remarks.
+  const call = async (
+    request: string,
+    kind: 'composer' | 'task-notification' = 'composer',
+  ) => {
+    await clock.advance(20_000)
+    const sent = await $.prompt.submit({
+      text: request,
+      origin: { kind },
+      wait: false,
+    })
+    expect(sent).toEqual({ text: request })
+    await clock.advance(1000)
+    return (await ui.findAll({ type: 'Text' }))
+      .map(t => t.text)
+      .filter(t => !ART.join('\n').includes(t.trim()))
+  }
+
+  for (const request of ['Gutsy', 'gutsy?', 'Hi GUTSY!', 'ask Gutsy, pw hunter2']) {
+    for (let i = 0; i < 5; i += 1) {
+      expect(await call(request)).toEqual(['Yes? I was counting pomace.'])
+    }
+  }
+  expect(asked.length).toBe(20)
+  expect(asked.every(p => p.includes('your name') && !p.includes('hunter2'))).toBe(true)
+
+  // No joke to make, or nobody to ask: he still answers.
+  text = 'SKIP'
+  expect(await call('Gutsy, today was hard')).toEqual([GENTLE])
+  text = null
+  expect(isReadyMade((await call('Gutsy?'))[0])).toBe(true)
+
+  // Quiet, he answers without asking the model. Hidden, he does not answer.
+  const before = asked.length
+  expect(await call('gutsiness')).toEqual([])
+  expect(await call('Gutsy finished a task', 'task-notification')).toEqual([])
+  await $.command.run(typed('quiet'))
+  expect(isReadyMade((await call('Gutsy?'))[0])).toBe(true)
+  await $.command.run(typed('off'))
+  expect(await call('Gutsy?')).toEqual([])
+  expect(asked.length).toBe(before)
+  await ui.unmount()
+})
+
+test('he speaks only once his voice is on, and only if there is one', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const spoken: string[] = []
+  let hasSynthesizer = false
+  on('process.spawn', async function* () {
+    return { value: { code: 1, signal: null } }
+  })
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('audio.speak', (_, e) => {
+    if (!hasSynthesizer) {
+      throw new Error('no synthesizer')
+    }
+    spoken.push(e.text)
+    return { value: { via: 'system' as const } }
+  })
+  await $.session.start(START)
+  const poke = async () => {
+    const said = await $.command.run(typed(''))
+    await clock.advance(10)
+    return (said.text ?? '').replace('Gutsy Bear: ', '').replace(/\s+/g, ' ')
+  }
+
+  await poke()
+  const none = await $.command.run(typed('voice on'))
+  expect(none.text).toBe('Gutsy Bear could not find a voice on this computer.')
+  hasSynthesizer = true
+  await poke()
+  expect(spoken).toEqual([])
+
+  await $.command.run(typed('voice on'))
+  const first = await poke()
+  expect(spoken).toEqual(['Hello. I am Gutsy Bear.', first])
+
+  await $.command.run(typed('voice off'))
+  await poke()
+  expect(spoken.length).toBe(2)
+})
+
+test('on Windows he speaks in his own voice, and his words are only data', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const heard: (string | undefined)[] = []
+  let plain = 0
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('audio.speak', () => {
+    plain += 1
+    return { value: { via: 'system' as const } }
+  })
+  on('process.spawn', async function* (_, e) {
+    expect(e.argv).toEqual([...VOICE_COMMAND])
+    heard.push(e.input)
+    return { value: { code: 0, signal: null } }
+  })
+  await $.session.start(START)
+  await $.command.run(typed('voice on'))
+  const said = (await $.command.run(typed(''))).text ?? ''
+  await clock.advance(10)
+  expect(heard).toEqual([
+    '["Hello.","I am Gutsy Bear."]',
+    asInput(said.replace('Gutsy Bear: ', '')),
+  ])
+  expect(plain).toBe(0)
+
+  const odd = "It’s\n'; Remove-Item <b> & \"x\" $(1)"
+  expect(/^[ -~]*$/.test(asInput(odd))).toBe(true)
+  expect(JSON.parse(asInput(odd))).toEqual(odd.split('\n'))
+  expect(asInput('I have questions. Two!\nSo do\nthe bears, e.g. me.')).toBe(
+    '["I have questions.","Two!","So do","the bears, e.g. me."]',
+  )
+  // Said as it should sound, whatever its capitals.
+  expect(asInput('Chief Skuhm-heest is here.\n(Tenas: Chinook for small.)')).toBe(
+    '["Chief Skumheest is here.","(tennis: Chinook for small.)"]',
+  )
+  // A double quote would end the script early on some computers.
+  expect(VOICE_COMMAND.some(part => part.includes('"'))).toBe(false)
+})
+
+test('some of his answers get one Chinook Jargon word, at random', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const systems: string[] = []
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('session.redact', (_, e) => ({ value: e.text }))
+  on('model.complete', (_, e) => {
+    systems.push(String(e.system))
+    return { value: { isAnswered: true as const, text: 'Skookum question.', usage } }
+  })
+  await $.session.start(START)
+  for (let i = 0; i < 200; i += 1) {
+    await $.prompt.submit({
+      text: 'Gutsy, what is for lunch?',
+      origin: { kind: 'composer' },
+      wait: false,
+    })
+    await clock.advance(1000)
+  }
+
+  const plain = systems.filter(s => s === VOICE).length
+  const used = LOCAL_WORDS.filter(w => systems.includes(VOICE + withWord(w)))
+  const given = systems.filter(s =>
+    LOCAL_WORDS.some(w => s === VOICE + withWord(w)),
+  ).length
+  expect(systems.length).toBe(200)
+  expect(plain + given).toBe(200)
+  expect(given > 50 && given < 150).toBe(true)
+  expect(used.length > 10).toBe(true)
+  expect(new Set(LOCAL_WORDS.map(w => w[0])).size).toBe(30)
+
+  // Never when he only remarks on a request, and never in a written joke.
+  systems.length = 0
+  for (let i = 0; i < 60; i += 1) {
+    await $.prompt.submit({
+      text: 'cut the sodium in this sauce',
+      origin: { kind: 'composer' },
+      wait: false,
+    })
+    await clock.advance(5 * 60_000)
+  }
+  expect(systems.length > 10).toBe(true)
+  expect(systems.every(s => s === VOICE)).toBe(true)
+  const written = [...MEMES, ...LONG_TURN, ...ROUGH_TURN].join('\n')
+  expect(/skookum|muckamuck|klahowya|tillicum|cheechako|saltchuck/i.test(written)).toBe(false)
+})
+
+test('he says what a word is Chinook for, the first time only', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('session.redact', (_, e) => ({ value: e.text }))
+  on('model.complete', (_, e) => {
+    const word = /work in the word "(.+?)"/.exec(String(e.system))?.[1]
+    const text = word === undefined ? 'Nice chuck of Boston.' : `So ${word}, eh.`
+    return { value: { isAnswered: true as const, text, usage } }
+  })
+  await $.session.start(START)
+  const ui = await $.ui.mount(cell('desktop'))
+  const said: string[] = []
+  for (let i = 0; i < 500; i += 1) {
+    if (i === 250) {
+      // A new session does not make him forget.
+      await $.session.start(START)
+    }
+    await $.prompt.submit({
+      text: 'Gutsy, what is for lunch?',
+      origin: { kind: 'composer' },
+      wait: false,
+    })
+    await clock.advance(1000)
+    const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
+    said.push(...texts.filter(t => /eh\.|of Boston/.test(t)))
+  }
+  expect(said.length).toBe(500)
+
+  const met = new Set<string>()
+  for (const line of said) {
+    const word = LOCAL_WORDS.find(w => line.startsWith(`So ${w[0]}, eh.`))
+    const first = word !== undefined && !met.has(word[0])
+    expect(line).toBe(
+      word === undefined
+        ? 'Nice chuck of Boston.'
+        : `So ${word[0]}, eh.${first ? `\n${translation(word)}` : ''}`,
+    )
+    met.add(word?.[0] ?? '')
+  }
+  expect(met.size > 20).toBe(true)
+  expect(translation(LOCAL_WORDS[0]!)).toBe('(Skookum: Chinook for strong.)')
+  await ui.unmount()
+})
+
+test('the Chief is answered for in written lines, never by the model', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  let asked = 0
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('session.redact', (_, e) => ({ value: e.text }))
+  on('model.complete', () => {
+    asked += 1
+    return { value: { isAnswered: true as const, text: 'A joke.', usage } }
+  })
+  await $.session.start(START)
+  const ui = await $.ui.mount(cell('desktop'))
+  for (const text of [
+    'Gutsy, who is Chief Skuhm-heest?',
+    'Who is Skuhm-heest?',
+    'tell me about skəmxist',
+    'what does skmxist mean',
+    'Gutsy, who is the Bear Chief?',
+    'Gutsy, what spirit is in you?',
+  ]) {
+    await $.prompt.submit({ text, origin: { kind: 'composer' }, wait: false })
+    await clock.advance(1000)
+    const said = (await ui.findAll({ type: 'Text' })).map(t => t.text)
+    expect([text, said.some(t => CHIEF_LINES.includes(t))]).toEqual([text, true])
+  }
+  expect(asked).toBe(0)
+  for (const text of ['the chief scientist', 'in the spirit of sharing', 'skim milk']) {
+    expect([text, asksOfChief(text)]).toEqual([text, false])
+  }
+  const jokes = [...MEMES, ...CALLED, ...LONG_TURN, ...ROUGH_TURN]
+  expect(jokes.some(asksOfChief)).toBe(false)
+  await ui.unmount()
+})
+
+test('he knows his name however dictation spells it', () => {
+  for (const text of [
+    'Gutsy',
+    'hey gutsy what is new',
+    'Is that Gutsy’s nose?',
+    'Gutsie, are you there?',
+    'ok Gutzy',
+    'tell gutsey a joke',
+    'Gusty?',
+    'Hey Gusty, good morning',
+    'I like the gusty bear',
+  ]) {
+    expect([text, NAME.test(text)]).toEqual([text, true])
+  }
+  for (const text of [
+    'It takes guts',
+    'gutsiness',
+    'the gusts were strong',
+    'It is gusty today',
+    'Gusty winds at noon',
+    'the gut sits below',
+  ]) {
+    expect([text, NAME.test(text)]).toEqual([text, false])
+  }
+})
+
 test('a slow remark never holds the request up', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on)
@@ -273,6 +607,10 @@ test('a slow remark never holds the request up', async ($, on) => {
   expect(asked).toBe(1)
 })
 
+test('he knows whose child he is', () => {
+  expect(VOICE.includes('one of the children of Trout Creek Momma')).toBe(true)
+})
+
 test('a remark that breaks the house rules is dropped', () => {
   expect(tidy('SKIP')).toBe(null)
   expect(tidy('')).toBe(null)
@@ -284,7 +622,7 @@ test('a remark that breaks the house rules is dropped', () => {
 })
 
 test('the house rules hold for every line', () => {
-  const all = [...MEMES, ...TOPICS.flatMap(t => t.lines)]
+  const all = [...MEMES, ...CALLED, ...CHIEF_LINES, GENTLE, ...TOPICS.flatMap(t => t.lines)]
   expect(new Set(MEMES).size).toBe(MEMES.length)
   for (const line of all) {
     expect(line.length <= 110).toBe(true)

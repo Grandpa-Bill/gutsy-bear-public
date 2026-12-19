@@ -3,10 +3,10 @@ import type { ClientSurface } from 'claude-code'
 // The drawing never changes: a poke makes him wiggle a column side to side, and
 // now and then he blinks.
 export const ART = [
-  '  __        __',
-  ' /  \\      /  \\',
-  '(@@@@)____(@@@@)',
-  ' \\  (o)  (o)  /',
+  '  _         _',
+  ' /@\\       /@\\',
+  '(@@@)_____(@@@)',
+  ' \\  (o) (o)  /',
   '  \\   :::   /',
   '  |   (_)   |',
   '  (__Gutsy__)',

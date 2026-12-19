@@ -82,6 +82,7 @@ export const MEMES: readonly string[] = [
   'Trout Creek Momma said share.\nI said define share.',
   'Trout Creek Momma raised me on fruit stands and bad decisions.',
   'If you see Trout Creek Momma, I was never in that peach tree.',
+  'That’s as dumb as hiring a bear\nto run your fruit stand.',
   'Trout Creek Momma knows what you did to those leftovers.',
   'The co-op started Monday.\nBy Friday they ran the spreadsheet.',
   'Co-op term: four months.\nCo-op coffee count: classified.',
@@ -199,7 +200,7 @@ export const MEMES: readonly string[] = [
   // Sales and meetings
   'This meeting could have been a sauce.',
   'Let’s take this offline.\nAnd into the kitchen.',
-  'Low-hanging fruit?\nWe prefer the stuff on the floor.',
+  'Low-hanging fruit?\nWe prefer the stuff on the grass.',
   'Our pipeline is full.\nIt’s pomace. Call a plumber.',
   '“We’ll circle back in Q1.”\nWhich year?',
   'They said they’d sleep on it.\nI hibernate. I respect it.',
@@ -422,6 +423,29 @@ export const TOPICS: readonly Topic[] = [
     lines: ['Say please.\nSay thanks.\nSay pomace.'],
   },
 ]
+
+// For when somebody writes his name and he has no remark of his own. Kept mild:
+// he cannot tell what the rest of the message is about.
+export const CALLED: readonly string[] = [
+  'You called?',
+  'That’s my name.\nIt’s on my feet.',
+  'Present.\nMostly awake.',
+  'One ear up.\nGo ahead.',
+  'Right here.\nNext to the pomace.',
+  'Klahowya!\nPull up a stump.',
+  'Skookum to hear from you.',
+]
+
+// Chief Skuhm-heest is how skəmxist is said: the Black Bear, eldest of the Four
+// Food Chiefs of the Syilx Okanagan people. These lines are said as written, and
+// the Chief is never the subject of a joke.
+export const CHIEF_LINES: readonly string[] = [
+  'Chief Skuhm-heest is the spirit in me,\nand in Trout Creek Momma.',
+  'I carry Chief Skuhm-heest with me.\nSo does Trout Creek Momma.',
+]
+
+// His answer to his name when the message is no joking matter.
+export const GENTLE = 'I’m right here.'
 
 export const LONG_TURN: readonly string[] = [
   'That one took a while.\nGood things ferment.',
