@@ -190,7 +190,7 @@ export const MEMES: readonly string[] = [
   'The pH meter is never wrong.\nExcept today. And yesterday.',
   'Blind taste test: I ate the blindfold.',
   'Control sample?\nI have no self-control sample.',
-  'Shelf life: 12 months.\nWith me around: 12 minutes.',
+  'Shelf life: 24 months.\nWith me around: 24 minutes.',
   'R&D stands for “Really?\nDelicious?”',
   'Spec sheet says burgundy.\nMy paws agree.',
   'Weigh twice, spill once.',
