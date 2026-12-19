@@ -223,7 +223,7 @@ export const MEMES: readonly string[] = [
   'Thumbs up: more sauce.\nThumbs down: also more sauce.',
   'I entered the arena.\nIt had a snack bar.',
   'My sword is a spatula.\nMy shield is a lid.',
-  'Cellar Hand: 0.\nBear: 1. They wanted my lunch.',
+  'Cellar Master: 0.\nBear: 1. They wanted my lunch.',
   'I’m not fighting the lion.\nI’m fighting the lid on this jar.',
   'Gladiators were nicknamed “barley men.”\nNobody laughed to their faces.',
   'Gladiator training, day 1: all the groceries in one trip.',

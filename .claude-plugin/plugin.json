@@ -1,6 +1,6 @@
 {
   "name": "gutsy-bear",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gutsy Bear sits beside the message box. Poke him for a joke.",
   "author": { "name": "Grandpa-Bill" },
   "types": "./types/index.d.ts"
