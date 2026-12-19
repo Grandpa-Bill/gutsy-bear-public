@@ -5,26 +5,33 @@ export const MEMES: readonly string[] = [
   // Classic memes
   'One does not simply\nthrow away good pomace.',
   'Landfill? Nah.\nLasagna sauce? Now we’re talking.',
-  '*points at grape skins*\n“Is this garbage?”\nNo. It’s an ingredient.',
+  '*points at grape skins*\n“Are these leftovers?”\nNo. They’re ingredients.',
   '*sodium at 40% DV*\n“This is fine.”\nIt is not fine.',
   'Small brain: drink the wine.\nGalaxy brain: eat what’s left.',
   'The best part of the wine is what the winery throws out.\nChange my mind.',
+  'Button 1: less salt.\nButton 2: same taste.\n*Crush presses both*',
   '“Wait, it’s all pomace?”\n“Always has been.”',
   '“You put GRAPE SKINS in the sauce?!”\nBear: “You had seconds.”',
+  'Cut the sodium.\nNobody noticed.\n*fist pump*',
+  'I don’t always eat ketchup.\nBut when I do, it’s been to wine country.',
   'Nobody:\nAbsolutely nobody:\nMe: pomace is skins AND seeds!',
   '“Mom, can we get salt?”\n“We have salt at home.”\nSalt at home: way too much salt.',
   'Keep calm and pass the pomace.',
   'Not all heroes wear capes.\nSome wear grape skins.',
 
   // Food science
+  'I’m not a sweetener.\nI’m a palate cleanser with ambition.',
+  'I don’t bring the sweet.\nI bring the quiet so you can taste it.',
   'It’s a magnifying glass, not an octagon.\nYes, I’m fun at parties.',
   'High in sodium?\nHigh in sugar?\nI’m just high in the Okanagan hills.',
+  'Postbiotic: the party’s over, but the good stuff stayed to help.',
   'Low pH. High standards.',
   'I’m not late.\nI’m fermenting.',
   'Read the label.\nNo, the WHOLE label.',
   'Water in a recipe is like the bear in the room.\nNobody put it on the label.',
 
   // Business
+  'If it adds cost, it doesn’t go on the sheet.\nThe bear has spoken.',
   'Buyer: “Love the nutrition!”\nAlso buyer: “What’s it cost?”\nEvery. Single. Time.',
   'Salt is cheap.\nThat’s how we got here.',
   'Waste not, want sauce.',
@@ -35,10 +42,12 @@ export const MEMES: readonly string[] = [
   'The wine gets the medals.\nThe pomace gets the last laugh.',
 
   // Around the office
+  'Will this generate revenue in the next 90 days?',
   'Will the R&D Director approve this?',
   'The Chief Scientist has a paper on this.\nThe Chief Scientist always has a paper.',
   'Ask Supersales.\nShe already did it.',
   'D’ Boss: “Is that number real?”\nBear: “Define real.”',
+  'Is that number real,\nor AI real?',
   'TAM: huge.\nSAM: big.\nSOM: one guy in purchasing.',
   '“Can we get a free sample?”\nSix months later:\n“Can we get another free sample?”',
   '“Got time for a quick call?”\n*45 minutes later*\n“So, what is pomace?”',
@@ -46,10 +55,15 @@ export const MEMES: readonly string[] = [
   'R&D: “One more trial.”\nSales: “I already sold it.”',
   'Let’s circle back after harvest.\nIt is always harvest.',
   'Step 1: collect grape skins.\nStep 2: ???\nStep 3: sauce.',
+  'AI wrote the quote request.\nIt apologized twice.\nVery Canadian.',
+  'Legal says I can’t say that.\nSo I’ll just growl.',
+  'Is it a colour? Is it a flavour?\n*Regulatory has left the chat*',
   'Customer: “Clean label, please.”\nAlso customer: 37 ingredients.',
+  'Roman soldiers drank posca.\nI call that early market validation.',
   'Winery: “Please take it away.”\nBear: “Don’t mind if I do.”',
   'Purple hands?\nYou must work in R&D.',
   'Spilled Merlot on a white shirt?\nCongratulations on the new uniform.',
+  'Investor: “What’s your moat?”\nUs: “Have you SEEN the pomace pile?”',
   'Upcycled, not recycled.\nI have standards.',
 
   // When you poke the bear
@@ -61,8 +75,14 @@ export const MEMES: readonly string[] = [
   'That tickles.\nDo it again and I’m billing you.',
   'You poked the bear.\nThe bear has been crushed.',
 
-  // Co-op students
+  // Trout Creek Momma and the co-op students
+  'Where is Trout Creek Momma?',
   'I’m looking for a co-op to hug.',
+  'Trout Creek Momma called.\nI’m late for supper.',
+  'Trout Creek Momma said share.\nI said define share.',
+  'Trout Creek Momma raised me on fruit stands and bad decisions.',
+  'If you see Trout Creek Momma, I was never in that peach tree.',
+  'Trout Creek Momma knows what you did to those leftovers.',
   'The co-op started Monday.\nBy Friday they ran the spreadsheet.',
   'Co-op term: four months.\nCo-op coffee count: classified.',
   'The co-op asked why we do it that way.\nNobody knew.',
@@ -201,6 +221,7 @@ export const MEMES: readonly string[] = [
   'My love language is a signed purchase order.',
   'Invoice: net 30.\nReality: net whenever.',
   'Cash flow is like ketchup.\nNothing, nothing, then everywhere.',
+  'Patent pending.\nNap pending.',
   'The contract has 40 pages.\nI ate six.',
   'Found the typo.\nRight after we printed all the labels.',
 
@@ -210,7 +231,7 @@ export const MEMES: readonly string[] = [
   'Keep your stick on the ice and your skins in the sauce.',
   'Sorry for all the flavour.\nVery Canadian of us.',
   'Four seasons: winter, blossom, wildly busy, and bottling.',
-  'Came for the wine tour.\nStayed for the garbage.',
+  'Came for the wine tour.\nStayed for the leftovers.',
   'That’ll be a toonie.\nPomace puns aren’t free.',
 
   // Gladiator
