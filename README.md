@@ -44,6 +44,29 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 | `/bear bright` and `/bear burgundy` | A lighter colour for dark backgrounds, and back |
 | `/bear list` | Every joke he knows |
 
+## Turn him off or remove him
+
+To hide him, type `/bear off`. He stays off in new sessions until you type
+`/bear on`. Other sessions that are already open keep him until you restart them.
+
+To uninstall him:
+
+**Desktop app:** click **+** next to the prompt box, then **Plugins**, then
+**Manage plugins**, and uninstall Gutsy Bear there. You can also get there from
+**Customize** or **Plugins** in the sidebar.
+
+**Terminal**, from a shell:
+
+```
+claude plugin uninstall gutsy-bear@gutsy-bear-public
+```
+
+To remove his marketplace as well:
+
+```
+claude plugin marketplace remove gutsy-bear-public
+```
+
 ## Privacy
 
 His poke jokes are written ahead of time and chosen on your computer.
