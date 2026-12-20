@@ -344,7 +344,7 @@ export const MEMES: readonly string[] = [
   'Never race the Cellar Master to the last barrel.',
   'The Cellar Master spits out puree.\nI have questions.',
   'The Cellar Master calls it topping up.\nI call it snack time.',
-  'The Cellar Master knows every barrel by name.\nKevin is leaking.',
+  'The Cellar Master knows every barrel by name.\nBig Red is leaking.',
   'It’s always chilly where the Cellar Master works.\nBring a sweater. Or be a bear.',
   'The Cellar Master guards the wine.\nI guard the puree. We nod.',
   'I hibernated in the cellar.\nThe Cellar Master labelled me Reserve.',
