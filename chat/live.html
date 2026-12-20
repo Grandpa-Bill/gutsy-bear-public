@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutsy Bear</title>
+<style>
+  :root { --bear: #800020; --page: #FBF7F2; --hint: #6B5A52; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bear: #D9486E; --page: #1D1718; --hint: #B7A6A0; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 20px; background: var(--page); font-family: Georgia, serif;
+  }
+  .scene { display: flex; align-items: flex-end; justify-content: center; gap: 16px; }
+  .bubble {
+    width: 300px; min-height: 76px; padding: 14px 18px; border-radius: 14px;
+    background: #800020; color: #fff; font-size: 18px; line-height: 1.4;
+    white-space: pre-line; overflow-wrap: break-word;
+  }
+  .bear {
+    padding: 8px; border: 0; border-radius: 10px; background: none; cursor: pointer;
+    color: var(--bear); font: bold 20px/1.15 Consolas, Menlo, "DejaVu Sans Mono", monospace;
+    white-space: pre; text-align: left; -webkit-tap-highlight-color: transparent;
+  }
+  .bear:focus-visible { outline: 3px solid #E8B008; }
+  .eye { color: #fff; }
+  .gold { color: #E8B008; }
+  .blink .eye { visibility: hidden; }
+  .wiggle { animation: wiggle .22s linear 3; }
+  @keyframes wiggle { 50% { transform: translateX(10px); } }
+  @media (prefers-reduced-motion: reduce) { .wiggle { animation: none; } }
+  @media (max-width: 600px) {
+    .scene { flex-direction: column; align-items: center; }
+    .bubble { width: min(300px, 100%); }
+  }
+  p { margin: 0; color: var(--hint); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="bubble" id="bubble" aria-live="polite">Hello.
+I am Gutsy Bear.</div>
+  <button class="bear" id="bear" type="button" aria-label="Poke Gutsy Bear"></button>
+</div>
+<p>Poke the bear.</p>
+<script>
+const LINES = /*LINES*/null;
+const bear = document.getElementById('bear');
+const bubble = document.getElementById('bubble');
+const isStill = matchMedia('(prefers-reduced-motion: reduce)');
+
+for (const part of LINES.art.join('\n').split(/(o|[:.]+)/)) {
+  if (part === 'o' || /^[:.]/.test(part)) {
+    const span = document.createElement('span');
+    span.className = part === 'o' ? 'eye' : 'gold';
+    span.textContent = part;
+    bear.append(span);
+  } else {
+    bear.append(part);
+  }
+}
+
+const told = new Set();
+let last = '';
+function nextJoke() {
+  const season = { 11: LINES.christmas, 0: LINES.january }[new Date().getMonth()] || [];
+  const jokes = [...LINES.jokes, ...season];
+  if (jokes.every(one => told.has(one))) told.clear();
+  const fresh = jokes.filter(one => !told.has(one) && one !== last);
+  last = fresh[Math.floor(Math.random() * fresh.length)];
+  told.add(last);
+  return last;
+}
+
+bear.addEventListener('click', () => {
+  bubble.textContent = nextJoke();
+  bear.classList.remove('wiggle');
+  void bear.offsetWidth;
+  bear.classList.add('wiggle');
+});
+
+(function blink() {
+  setTimeout(() => {
+    if (!isStill.matches) bear.classList.add('blink');
+    setTimeout(() => bear.classList.remove('blink'), 200);
+    blink();
+  }, 5000 + Math.random() * 5000);
+})();
+</script>
+</body>
+</html>

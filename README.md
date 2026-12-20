@@ -50,6 +50,22 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 | `/bear bright` and `/bear burgundy` | A lighter colour for dark backgrounds, and back |
 | `/bear list` | Every joke he knows |
 
+## Use him in Claude Chat
+
+Chat can't run the Claude Code version, so there is a smaller one for it.
+
+1. Download [gutsy-bear.zip](https://github.com/Grandpa-Bill/gutsy-bear-public/raw/main/chat/gutsy-bear.zip).
+   Don't unzip it.
+2. In Claude, open **Settings**, then **Capabilities**, and turn on code
+   execution. It may be called "Create and edit files".
+3. Open **Customize**, then **Skills**. Click **+**, then **Create skill**, then
+   **Upload a skill**, and choose the zip. Menu names may differ a little.
+
+Then start a new chat and say "poke the bear", ask Gutsy something by name, or
+say "live bear" for one in colour that you can click. In Chat he appears only
+when called, and he has no voice. To get new jokes, download the zip again and
+upload it.
+
 ## Turn him off or remove him
 
 To hide him, type `/bear off`. He stays off in new sessions until you type
@@ -111,4 +127,5 @@ no part of it, and he never jokes about the Chief.
 ## Add a joke
 
 Edit `hooks/memes.ts`, then run `claude plugin test .` to check it. How he
-writes his own remarks is in `hooks/remark.ts`.
+writes his own remarks is in `hooks/remark.ts`. To put new jokes in the Chat
+version too, run `node chat/build.mjs`.

@@ -1,2 +1,5 @@
 .claude-plugin/types/
 *.log
+
+# Made by chat/build.mjs, and packed in chat/gutsy-bear.zip
+chat/src/assets/
