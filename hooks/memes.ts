@@ -62,7 +62,7 @@ export const MEMES: readonly string[] = [
   'Roman soldiers drank posca.\nI call that early market validation.',
   'Winery: “Please take it away.”\nBear: “Don’t mind if I do.”',
   'Purple hands?\nYou must work in R&D.',
-  'Spilled Merlot on a white shirt?\nCongratulations on the new uniform.',
+  'Spilled puree on a white shirt?\nCongratulations on the new uniform.',
   'Investor: “What’s your moat?”\nUs: “Have you SEEN the crush pile?”',
   'Upcycled, not recycled.\nI have standards.',
 
@@ -105,7 +105,7 @@ export const MEMES: readonly string[] = [
   'The pile is steaming.\nSo am I. Spa day.',
   'I followed the fruit flies.\nThey have never lied to me.',
   'Made a crush angel.\nNo regrets.',
-  'Found my happy place.\nIt’s purple and it smells like Merlot.',
+  'Found my happy place.\nIt’s purple and it smells like puree.',
 
   // More pure bear
   'I’m not round.\nI’m winterized.',
@@ -323,7 +323,7 @@ export const MEMES: readonly string[] = [
   'D’boss wants the source.\nAnd the source’s source.',
   'D’boss signed off.\nQuick, before anyone edits it.',
   'I told D’boss I work like a bear.\nSee you in April.',
-  'There’s only one D’boss.\nThe bear just has better hair.',
+  'There’s only one D’boss.\nThe bear just has better jokes.',
 
   // The Chief Scientist
   'The Chief Scientist said “in theory.”\nStand back.',
@@ -374,6 +374,241 @@ export const MEMES: readonly string[] = [
   '“Dad, drink some water.”\nGrandpa Bill: “There’s water in wine.”',
   'Real, or just AI?\nGrandpa Bill says poke it and see.',
   'Grandpa Bill is real.\nThe bear is AI. The naps are very real.',
+
+  // Meetings
+  'Found a time that works for everyone.\nIt’s in 2029.',
+  'The meeting got moved.\nSo did the meeting about the meeting.',
+  'Optional attendee?\nI have never felt so free.',
+  'Back-to-back meetings.\nI prefer belly-to-belly naps.',
+  '“You’re on mute.”\nI know. It’s a gift.',
+  '“Can everyone see my screen?”\nWe can see your lunch order.',
+  'Teams is updating.\nWe may never speak again.',
+  'My camera is off.\nSo are my pants. I’m a bear.',
+  'Teams says I’m “Away.”\nTeams is wise.',
+  '“Sorry, you go.”\n“No, you go.”\nNobody went.',
+  '“You probably can’t read this slide.”\nThen why is it here?',
+  'Eight-point font on slide 3.\nEven the eagle gave up.',
+  'Slide 1 of 94.\nTell Trout Creek Momma I love her.',
+  'The pie chart had 19 slices.\nI was promised pie.',
+  'Agenda: none.\nDuration: yes.',
+  'The meeting was so boring\nthe coffee fell asleep.',
+  'One hour, nine people, zero decisions.\nNew record.',
+  'No boardroom?\nMeet me at the crush pile.',
+  'Somebody booked the boardroom until spring.\nIt was me. I’m hibernating.',
+  'The boardroom is taken.\nBy a meeting about booking the boardroom.',
+
+  // D'boss visits Summerland
+  'D’boss is coming to Summerland.\nHide the good peaches.',
+  'D’boss is driving to Summerland.\nSomeone warn the quail.',
+  'D’boss wanted a tour.\nWe started at the crush pile. We ended there too.',
+  'D’boss loves Summerland.\nThe car keys have gone missing.',
+  'D’boss asked for a desk.\nWe offered the picnic table by the lake.',
+
+  // Summerland and Penticton
+  'It’s snowing in Summerland.\nSomebody call the naming committee.',
+  'I climbed Giant’s Head.\nThe giant was napping. I respect it.',
+  'Summerland rush hour:\ntwo trucks and a quail.',
+  'The Summerland steam train runs on time.\nI run on peaches.',
+  'Downtown Summerland looks very Tudor.\nI look very hungry.',
+  'Everybody in Summerland knows everybody.\nThey know about the peaches too.',
+  'Penticton has two lakes.\nI have two front paws. Coincidence?',
+  'I floated the Penticton channel.\nThree hours, zero emails.',
+  'There’s a giant peach on the beach in Penticton.\nI can explain the bite marks.',
+  'Ironman: swim, bike, run.\nPenticton bear: float, snack, nap.',
+  'Peachfest.\nFinally, a festival that gets me.',
+  'Elvis festival in Penticton.\nThank you. Thank you beary much.',
+  'The SS Sicamous retired to the beach.\nMy hero.',
+  'PENTICTON is spelled out on the hillside.\nVery thoughtful, for a lost bear.',
+  'I spent all day on the Naramata Bench.\nNowhere to sit.',
+  'Summerland to Penticton: 15 minutes.\nWith fruit stands: four hours.',
+  'Skaha Lake in the morning, Okanagan Lake after lunch.\nI call that a two-bath day.',
+  'Highway 97 has a lovely view of the lake.\nAnd a bear. Eyes on the road.',
+  'The deer own Penticton.\nI just rent.',
+  'Summerland or Penticton?\nWhichever one left the fruit out.',
+
+  // Prosser
+  'Prosser measures in miles.\nI measure in snacks.',
+  'The border officer asked what I was bringing to Prosser.\n“An appetite.”',
+  'Prosser has the Horse Heaven Hills.\nStill waiting on Bear Heaven.',
+  'It’s 100 degrees in Prosser.\nI panicked. Then someone explained Fahrenheit.',
+  'The Prosser balloon rally runs on hot air.\nI sent them our last meeting.',
+
+  // FDA and GRAS
+  'GRAS: Generally Recognized As Snack.',
+  'The GRAS is always greener\non the other side of the paperwork.',
+  '“Is it GRAS?”\nNo, it’s grapes. Keep up.',
+  'I sent the FDA a notice about my nap.\nThey had no questions.',
+  'FDA UPF comment period.\nBear comment: “More sauce.”',
+
+  // Exhibiting
+  'Our booth is 10 by 10.\nI am 9 of it.',
+  'Day 3 of the trade show.\nMy feet have quit.',
+  'They came for the free gummy bears.\nThey left with a pallet quote.',
+  'The booth carpet costs more than my den.',
+  '“Just looking.”\n*eats six samples*',
+  'The booth across from us has a chocolate fountain.\nI work there now.',
+  'Trade show lunch: $24 sandwich.\nI ate the brochures.',
+  'Teardown starts at 3.\nWe were packed at 2:15.',
+  'The exhibit banner arrived.\nUpside down, in the wrong city.',
+  'I scanned 200 badges.\nHalf were the same guy looking for coffee.',
+
+  // The drive to Summerland
+  'D’boss took the Coquihalla in January.\nThe tow truck driver sends Christmas cards now.',
+  'My favourite show is “Highway Thru Hell.”\nD’boss calls it the commute.',
+  'The Coquihalla has a Great Bear Snowshed.\nI’m flattered. I never even sent a photo.',
+  'The Coquihalla exits are named after Shakespeare.\nTo plow, or not to plow?',
+  'Winter tires: required.\nBear claws: standard equipment.',
+  'Coquihalla forecast: snow, fog, then more snow.\nIt’s June.',
+  'D’boss took Highway 3 instead.\nLeft Sunday. Arrived Tuesday.',
+  'Highway 3 goes through Keremeos.\nNobody gets past that many fruit stands.',
+  'D’boss called from the summit.\nAll I heard was wind and regret.',
+  'The tire chains are in the trunk.\nThe trunk is frozen shut.',
+  'Stuck behind a snowplow for an hour.\nBest meeting we’ve had all year.',
+  'The highway is closed.\nD’boss is now joining on Teams.',
+  'Satan ascends from hell.\nD’boss descends from the Highway Thru Hell.\nCoincidence?',
+
+  // Brasil e Okanagan (em português)
+  'No Brasil, 15 graus é inverno.\nNo Okanagan, é dia de praia.\n(In Brazil, 15 degrees is winter. In the Okanagan, it’s a beach day.)',
+  'No Brasil, o Natal é na praia.\nAqui também, mas a praia tem neve.\n(In Brazil, Christmas is at the beach. Here too, but the beach has snow.)',
+  'O Brasil tem o Carnaval.\nO Okanagan tem o Peachfest. Menos plumas, mais pêssegos.\n(Brazil has Carnival. The Okanagan has Peachfest. Fewer feathers, more peaches.)',
+  'No Brasil, o churrasco dura o dia todo.\nAqui, o urso chega e dura cinco minutos.\n(In Brazil, the barbecue lasts all day. Here, the bear shows up and it lasts five minutes.)',
+  'O Brasil tem onça.\nO Okanagan tem urso. Eu sou mais fofo.\n(Brazil has jaguars. The Okanagan has bears. I’m cuter.)',
+
+  // Email
+  'Somebody hit Reply All.\nNow we’re all in this together.',
+  '1,204 unread emails.\nI’m calling it a nest.',
+  '“Hope this email finds you well.”\nIt found me napping.',
+  'The attachment wasn’t attached.\nNeither am I, emotionally.',
+  'Subject line: “Quick favour.”\nIt was not quick. It was not a favour.',
+
+  // Food safety
+  'The auditor found a hair.\nI plead the furth.',
+  'Hairnet?\nI’m going to need a bigger box.',
+  'Wash each paw for 20 seconds.\nSee you at lunch.',
+  'The auditor asked to see the log.\nI brought a nice cedar.',
+  'Any allergies?\nJust hives. The honey kind.',
+
+  // Coffee and the lunchroom
+  'Someone ate my lunch.\nI respect the technique.',
+  'The coffee pot is empty.\nThis is how hibernation starts.',
+  'Decaf?\nI already know how to sleep.',
+  'The fridge sign says “Label your food.”\nI labelled all of it “Gutsy.”',
+  'Who microwaved fish?\nFinally, someone with taste.',
+
+  // Not officially using AI
+  'Nobody here uses AI.\nThe reports just got very polite.',
+  '“Did you use AI?”\n“No.”\n“Paragraph two says ‘As an AI.’”',
+  'Officially, we don’t use AI.\nUnofficially, it has its own mug.',
+  'I don’t use AI.\nI have a friend who types very fast.',
+  'Everyone’s writing got better on the same Tuesday.\nPure coincidence.',
+  'D’boss walked in.\nEleven chat windows closed at once.',
+  '“I wrote it myself.”\nThe email starts with “Certainly!”',
+  'We have a strict no-AI policy.\nAI wrote it.',
+  'IT asked who’s been using AI.\nEveryone looked at the bear.',
+  'Your AI secret is safe with me.\nI’m AI too. Professional courtesy.',
+
+  // AI agents
+  'Claude Duet messages you first.\nSo does Trout Creek Momma.',
+  'Muse wants to run my digital life.\nGood luck. It’s mostly naps.',
+  'Copilot?\nI’m the one asleep in the pilot’s seat.',
+  'My AI agent met with your AI agent.\nWe both got the afternoon off.',
+  'I asked five AI agents the same question.\nSix answers. One was a bear.',
+
+  // Open and closed AI models
+  'Open model: “Here are my weights.”\nBear: “I don’t discuss mine.”',
+  'Closed model: nobody knows what’s inside.\nSame as the lunchroom fridge.',
+  'Open models show you their weights.\nClosed models show you the invoice.',
+
+  // GitHub
+  'I got my first star on GitHub.\nI can see thousands from my den.',
+  'My GitHub squares are green all summer.\nThen nothing until April.',
+
+  // Army cookbooks
+  'Army cookbook: serves 100.\nOr one bear.',
+  'Army recipe, step 1:\nPeel 75 pounds of onions. Cry. Carry on.',
+  'The Army measures salt by the pound.\nWe need to talk, Sarge.',
+  'An army marches on its stomach.\nI nap on mine.',
+  'The Army cookbook says stir with a paddle.\nI brought the canoe.',
+
+  // Medically tailored meals
+  'Medically tailored meals.\nFinally, a tailor who does dinner.',
+  'Doctor’s orders: less salt.\nChef’s orders: nobody can tell.',
+  'The dietitian read my food diary.\nIt’s now a trilogy.',
+  'Medically tailored meal: just the right size.\nBear-tailored meal: yes.',
+  'An apple a day keeps the doctor away.\nSo does a bear in the waiting room.',
+
+  // Grandpa Bill's smoker and sourdough
+  'Grandpa Bill’s brisket takes 14 hours.\nSo does his nap. Convenient.',
+  'Grandpa Bill fired up the smoker.\nI’ve been standing downwind since dawn.',
+  'Low and slow.\nThat’s the brisket. Also Grandpa Bill on a hill.',
+  'Grandpa Bill feeds his sourdough starter every day.\nWhere’s mine?',
+  'The sourdough has to rise by six.\nGrandpa Bill doesn’t.',
+
+  // The Chief Scientist, back in the day
+  'The Chief Scientist said “back in the day.”\nI packed a lunch.',
+  'The Chief Scientist’s story started in 1982.\nAn hour later, it was still 1982.',
+  '“Long story short,” said the Chief Scientist.\nOnly the first part was true.',
+
+  // Passwords and computers
+  'My password expired.\nI was hibernating.',
+  'Your password needs a number, a symbol\nand one small salmon.',
+  'IT said turn it off and on again.\nI call that winter.',
+  'The Wi-Fi is down.\nPeople are talking to each other. It’s awful.',
+  '“Click every square with a bear.”\nI feel seen.',
+
+  // Growers and harvest
+  'Growers are up at 4 a.m.\nSo am I. Different reasons.',
+  'The grower asked who ate the Pinot.\nI smiled. That was a mistake.',
+  'Harvest crew lunch break: 30 minutes.\nHarvest bear lunch break: the harvest.',
+  'Bird netting.\nRude. Luckily, I’m not a bird.',
+  'Tractor versus bear.\nWe both stopped for the quail.',
+
+  // Shipping and customs
+  'The pallet is stuck at the border.\nIt forgot its passport.',
+  'Customs asked what’s in the bucket.\nHow long have you got?',
+  'Tracking says “out for delivery.”\nIt’s been saying that since Tuesday.',
+  'The box said “This side up.”\nThe driver took it as a suggestion.',
+  'The label says fragile.\nSo am I, before lunch.',
+
+  // Hockey
+  'I play goal.\nI just lie down in front of it.',
+  'Two minutes for roughing.\nI was hugging.',
+  'The Zamboni and I\nhave the same top speed.',
+  'Nice hockey hair.\nMine goes all the way down.',
+  'I got a hat trick.\nThree hats. Their owners want them back.',
+
+  // Business travel
+  'The hotel had a breakfast buffet.\nHad.',
+  'I got the middle seat.\nNow it’s everyone’s problem.',
+  'Airport security took my honey.\nApparently a pail is over the limit.',
+  'Hotel checkout is at 11.\nMine is in April.',
+  'I collect “Do Not Disturb” signs.\nMy den has nine.',
+
+  // Burgers and barbecue
+  'How do I like my burger?\nUnattended.',
+  'Who’s watching the barbecue?\nI am. Very closely.',
+  'The secret to a great burger is salt.\nThe other secret: less than you think.',
+  'I brought a salad to the barbecue.\nIt’s still there.',
+  'Only flip it once.\nThen look away. I’ll handle the rest.',
+  'Grill master?\nI prefer “quality control.”',
+]
+
+// Jokes he tells only in December.
+export const CHRISTMAS: readonly string[] = [
+  'Santa left coal.\nI asked for crush.',
+  'Santa made a list and checked it twice.\nThe Chief Scientist wants a third check.',
+  'Santa and I have the same tailor.\n4XL, with room for cookies.',
+  'Christmas is in the middle of hibernation.\nSomebody wake me for the turkey.',
+  'Ugly sweater party?\nI came as I am.',
+]
+
+// And only in January, when everybody is back at work.
+export const JANUARY: readonly string[] = [
+  'First day back in January.\nI’ve forgotten my password and your name.',
+  'The holidays are over.\nSomebody tell my waistband.',
+  '“How were your holidays?”\nAsked 10 times by 9:15.',
+  'It’s January.\nTechnically, I should still be asleep.',
+  '“Let’s pick this up in the new year.”\nIt’s the new year. Run.',
 ]
 
 export type Topic = { name: string; words: RegExp; lines: readonly string[] }

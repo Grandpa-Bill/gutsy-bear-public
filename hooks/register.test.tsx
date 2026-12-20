@@ -4,7 +4,9 @@ import { ART } from './bear'
 import {
   CALLED,
   CHIEF_LINES,
+  CHRISTMAS,
   GENTLE,
+  JANUARY,
   LONG_TURN,
   MEMES,
   ROUGH_TURN,
@@ -48,11 +50,14 @@ const typed = (args: string) =>
     presentation: { isFullscreen: true, columns: 120 },
   }) as const
 
+const JUNE = new Date(2026, 5, 15, 12).getTime()
+const DECEMBER = new Date(2026, 11, 15, 12).getTime()
+
 const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 
 for (const surface of ['terminal', 'desktop'] as const) {
   test(`a click on ${surface} shows a meme, which then fades`, async ($, on) => {
-    const clock = mock.clock(on)
+    const clock = mock.clock(on, { now: JUNE })
     mock.store(on)
     on('command.register', () => ({ value: { command: 'bear' } }))
     on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -162,7 +167,7 @@ test('the meme is solid and to his left, or above him when narrow', async ($, on
 })
 
 test('/bear pokes, hides, wakes and lists', async ($, on) => {
-  mock.clock(on)
+  mock.clock(on, { now: JUNE })
   mock.store(on)
   on('command.register', () => ({ value: { command: 'bear' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -186,7 +191,46 @@ test('/bear pokes, hides, wakes and lists', async ($, on) => {
   await ui.unmount()
 
   const list = await $.command.run(typed('list'))
-  expect((list.text ?? '').split('\n').length).toBe(MEMES.length)
+  expect((list.text ?? '').split('\n').length).toBe(
+    MEMES.length + CHRISTMAS.length + JANUARY.length,
+  )
+})
+
+test('Christmas jokes are for December, and back-to-work ones for January', async ($, on) => {
+  const clock = mock.clock(on, { now: DECEMBER })
+  mock.store(on)
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  await $.session.start(START)
+
+  const poke = async () =>
+    ((await $.command.run(typed(''))).text ?? '').replace('Gutsy Bear: ', '')
+  const tellAll = async (count: number) => {
+    const told = new Set<string>()
+    for (let i = 0; i < count; i += 1) {
+      told.add(await poke())
+    }
+    return told
+  }
+
+  const december = await tellAll(MEMES.length + CHRISTMAS.length)
+  expect(december.size).toBe(MEMES.length + CHRISTMAS.length)
+  expect(CHRISTMAS.every(meme => december.has(meme))).toBe(true)
+
+  expect(JANUARY.some(meme => december.has(meme))).toBe(false)
+
+  // The same session, left open into January: the new ones come first.
+  await clock.advance(31 * 24 * 60 * 60_000)
+  expect([...(await tellAll(JANUARY.length))].sort()).toEqual([...JANUARY].sort())
+  const january = await tellAll(MEMES.length + JANUARY.length)
+  expect(january.size).toBe(MEMES.length + JANUARY.length)
+  expect(CHRISTMAS.some(meme => january.has(meme))).toBe(false)
+
+  // And on into March.
+  await clock.advance(60 * 24 * 60 * 60_000)
+  const march = await tellAll(MEMES.length)
+  expect(march.size).toBe(MEMES.length)
+  expect([...CHRISTMAS, ...JANUARY].some(meme => march.has(meme))).toBe(false)
 })
 
 const usage = {
@@ -533,7 +577,7 @@ test('some of his answers get one Chinook Jargon word, at random', async ($, on)
   }
   expect(systems.length > 10).toBe(true)
   expect(systems.every(s => s === VOICE)).toBe(true)
-  const written = [...MEMES, ...LONG_TURN, ...ROUGH_TURN].join('\n')
+  const written = [...MEMES, ...CHRISTMAS, ...JANUARY, ...LONG_TURN, ...ROUGH_TURN].join('\n')
   expect(/skookum|muckamuck|klahowya|tillicum|cheechako|saltchuck/i.test(written)).toBe(false)
 })
 
@@ -615,7 +659,7 @@ test('the Chief is answered for in written lines, never by the model', async ($,
   for (const text of ['the chief scientist', 'in the spirit of sharing', 'skim milk']) {
     expect([text, asksOfChief(text)]).toEqual([text, false])
   }
-  const jokes = [...MEMES, ...CALLED, ...LONG_TURN, ...ROUGH_TURN]
+  const jokes = [...MEMES, ...CHRISTMAS, ...JANUARY, ...CALLED, ...LONG_TURN, ...ROUGH_TURN]
   expect(jokes.some(asksOfChief)).toBe(false)
   await ui.unmount()
 })
@@ -687,10 +731,15 @@ test('a remark that breaks the house rules is dropped', () => {
 })
 
 test('the house rules hold for every line', () => {
-  const all = [...MEMES, ...CALLED, ...CHIEF_LINES, GENTLE, ...TOPICS.flatMap(t => t.lines)]
-  expect(new Set(MEMES).size).toBe(MEMES.length)
+  const all = [...MEMES, ...CHRISTMAS, ...JANUARY, ...CALLED, ...CHIEF_LINES, GENTLE, ...TOPICS.flatMap(t => t.lines)]
+  expect(new Set([...MEMES, ...CHRISTMAS, ...JANUARY]).size).toBe(
+    MEMES.length + CHRISTMAS.length + JANUARY.length,
+  )
   for (const line of all) {
-    expect(line.length <= 110).toBe(true)
+    // A translation, in brackets on the last line, has the same room again.
+    for (const part of line.split('\n(')) {
+      expect(part.length <= 110).toBe(true)
+    }
     expect(/[™®]/.test(line)).toBe(false)
     if (/octagon/i.test(line)) expect(/not an octagon/i.test(line)).toBe(true)
   }

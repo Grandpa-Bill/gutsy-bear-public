@@ -42,7 +42,7 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 
 | Do this | What happens |
 | --- | --- |
-| Click him, or type `/bear` or `/poke` | A random joke. None repeats until all have had a turn. |
+| Click him, or type `/bear` or `/poke` | A random joke. None repeats until all have had a turn. The Christmas ones come up only in December, and the back-to-work ones only in January. |
 | Write or dictate "Gutsy" anywhere in a message | He answers, every time. Claude still gets your message as usual. |
 | `/bear off` and `/bear on` | Hibernate and wake up |
 | `/bear quiet` and `/bear chatty` | Stop and restart his remarks on your requests. He still answers a poke, and his name with a ready-made line. |

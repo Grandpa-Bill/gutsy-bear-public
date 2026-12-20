@@ -4,7 +4,9 @@ import type { EngineInterface, Register } from 'claude-code'
 import {
   CALLED,
   CHIEF_LINES,
+  CHRISTMAS,
   GENTLE,
+  JANUARY,
   LONG_TURN,
   MEMES,
   ROUGH_TURN,
@@ -241,23 +243,26 @@ async function remarkOn(
 }
 
 export const register: Register = on => {
-  let bag: string[] = []
+  const told = new Set<string>()
   let lastMeme = ''
   let lastComment = 0
   let errors = 0
   let remarks = 0
 
-  // Every meme comes up once before any repeats.
-  const nextMeme = () => {
-    if (bag.length === 0) {
-      bag = [...MEMES]
+  // Every meme comes up once before any repeats, the Christmas ones only in
+  // December and the back-to-work ones only in January.
+  const nextMeme = (now: number) => {
+    const seasonal = { 11: CHRISTMAS, 0: JANUARY }[new Date(now).getMonth()]
+    const memes = [...MEMES, ...(seasonal ?? [])]
+    if (memes.every(meme => told.has(meme))) {
+      told.clear()
     }
 
-    const fresh = bag.filter(meme => meme !== lastMeme)
-    lastMeme = pick(fresh.length > 0 ? fresh : bag)
-    bag = bag.filter(meme => meme !== lastMeme)
+    const meme = pick(memes.filter(m => !told.has(m) && m !== lastMeme))
+    told.add(meme)
+    lastMeme = meme
 
-    return lastMeme
+    return meme
   }
 
   on('session.start', async ($, e, next) => {
@@ -346,7 +351,7 @@ export const register: Register = on => {
 
     if (word === 'list') {
       return {
-        text: MEMES.map(
+        text: [...MEMES, ...CHRISTMAS, ...JANUARY].map(
           (meme, i) => `${i + 1}. ${meme.split('\n').join(' / ')}`,
         ).join('\n'),
       }
@@ -356,7 +361,7 @@ export const register: Register = on => {
       return { text: HELP }
     }
 
-    const meme = nextMeme()
+    const meme = nextMeme(await $.clock.now())
     await say($, meme)
 
     return { text: `Gutsy Bear: ${meme}` }
@@ -367,7 +372,7 @@ export const register: Register = on => {
       return next(e)
     }
 
-    await say($, nextMeme())
+    await say($, nextMeme(await $.clock.now()))
 
     return {}
   })
