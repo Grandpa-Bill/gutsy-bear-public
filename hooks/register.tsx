@@ -16,6 +16,7 @@ import {
   LOCAL_WORDS,
   MODEL,
   NAME,
+  POKE,
   VOICE,
   answer,
   ask,
@@ -385,6 +386,15 @@ export const register: Register = on => {
     const isOfChief = asksOfChief(e.text)
     const isCalled = isOfChief || NAME.test(e.text)
     errors = 0
+
+    // A poke typed as a message is his, not the model's: he answers it and
+    // nothing is sent on.
+    if (isTheirs && POKE.test(e.text) && !(await read($, isHidden))) {
+      const meme = nextMeme(await $.clock.now())
+      await say($, meme)
+
+      return { drop: `Gutsy Bear: ${meme}` }
+    }
 
     if (isTheirs && !(await read($, isHidden))) {
       const now = await $.clock.now()

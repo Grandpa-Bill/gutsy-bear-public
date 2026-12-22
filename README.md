@@ -42,7 +42,7 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 
 | Do this | What happens |
 | --- | --- |
-| Click him, or type `/bear` or `/poke` | A random joke. None repeats until all have had a turn. The Christmas ones come up only in December, and the back-to-work ones only in January. |
+| Click him, type `/bear` or `/poke`, or send a message of just `P`, `Pp` or "poke the bear" | A random joke. None repeats until all have had a turn. The Christmas ones come up only in December, and the back-to-work ones only in January. |
 | Write or dictate "Gutsy" anywhere in a message | He answers, every time. Claude still gets your message as usual. |
 | `/bear off` and `/bear on` | Hibernate and wake up |
 | `/bear quiet` and `/bear chatty` | Stop and restart his remarks on your requests. He still answers a poke, and his name with a ready-made line. |
@@ -61,7 +61,7 @@ Chat can't run the Claude Code version, so there is a smaller one for it.
 3. Open **Customize**, then **Skills**. Click **+**, then **Create skill**, then
    **Upload a skill**, and choose the zip. Menu names may differ a little.
 
-Then start a new chat and say "poke the bear", ask Gutsy something by name, or
+Then start a new chat and say "poke the bear" (or just "p"), ask Gutsy something by name, or
 say "live bear" for one in colour that you can click. In Chat he appears only
 when called, and he has no voice. To get new jokes, download the zip again and
 upload it.

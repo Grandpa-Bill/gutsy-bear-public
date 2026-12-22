@@ -1,6 +1,6 @@
 ---
 name: gutsy-bear
-description: Gutsy Bear, an ASCII bear who tells crush, sauce and gladiator jokes. Use for /gutsy-bear, poke the bear, another Gutsy joke, the live bear, or any message that calls Gutsy by name.
+description: Gutsy Bear, an ASCII bear who tells crush, sauce and gladiator jokes. Use for /gutsy-bear, poke the bear, "p" or "pp" on their own, another Gutsy joke, the live bear, or any message that calls Gutsy by name.
 ---
 
 # Gutsy Bear
@@ -13,7 +13,7 @@ Run it from this skill's folder:
 
 | They want | Run |
 | --- | --- |
-| `/gutsy-bear`, a poke, another joke | `python scripts/poke.py` |
+| `/gutsy-bear`, a poke, another joke, or just "p" or "pp" | `python scripts/poke.py` |
 | Him, to talk to: "Gutsy, what do you think?" | `python scripts/poke.py word`, then `say` (see below) |
 | His spirit, the Chief, skəmxist, or the bear chief | `python scripts/poke.py chief` |
 | Every joke | `python scripts/poke.py list` |

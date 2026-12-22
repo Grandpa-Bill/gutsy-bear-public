@@ -116,6 +116,9 @@ export const ask = (request: string) =>
 export const NAME =
   /\bgut[sz](?:y|ie|ey|i)\b|\bgusty[ -]bear\b|^\W*(?:(?:hey|hi|hello|ok|okay)\W+)?gusty\s*(?:[,!?.]|$)/i
 
+// A message that is nothing but a poke: "p", "pp", "poke" or "poke the bear".
+export const POKE = /^\s*(?:pp?|poke(?: the bear)?)\s*[.!]*\s*$/i
+
 // The same, for a request that has his name in it: he answers to it.
 export const answer = (request: string) =>
   [

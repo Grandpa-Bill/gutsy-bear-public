@@ -716,6 +716,34 @@ test('a slow remark never holds the request up', async ($, on) => {
   expect(asked).toBe(1)
 })
 
+test('P, Pp and poke the bear are pokes he answers himself', async ($, on) => {
+  mock.clock(on, { now: JUNE })
+  mock.store(on)
+  let entered = 0
+  on('command.register', () => ({ value: { command: 'bear' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => {
+    entered += 1
+    return { text: e.text }
+  })
+  on('session.redact', (_, e) => ({ value: e.text }))
+  await $.session.start(START)
+  const ui = await $.ui.mount(cell('desktop'))
+  for (const text of ['P', 'pp', 'Pp', 'poke', 'Poke the bear', 'poke the bear!']) {
+    const sent = await $.prompt.submit({ text, origin: { kind: 'composer' }, wait: false })
+    const joke = (sent.drop ?? '').replace('Gutsy Bear: ', '')
+    expect([text, MEMES.includes(joke)]).toEqual([text, true])
+    const said = (await ui.findAll({ type: 'Text' })).map(t => t.text)
+    expect([text, said.includes(joke)]).toEqual([text, true])
+  }
+  expect(entered).toBe(0)
+  for (const text of ['ppp', 'p please', 'pick one', 'poke around the code']) {
+    await $.prompt.submit({ text, origin: { kind: 'composer' }, wait: false })
+  }
+  expect(entered).toBe(4)
+  await ui.unmount()
+})
+
 test('he knows whose child he is', () => {
   expect(VOICE.includes('one of the children of Trout Creek Momma')).toBe(true)
 })
