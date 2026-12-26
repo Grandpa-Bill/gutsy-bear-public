@@ -12,6 +12,7 @@ import {
   ROUGH_TURN,
   TOPICS,
 } from './memes'
+import { FIGURE } from './figure'
 import {
   LOCAL_WORDS,
   MODEL,
@@ -39,6 +40,9 @@ const BUBBLE_COLUMNS = 34
 // With less room than this to his left, the bubble goes above him instead.
 const MIN_BUBBLE_COLUMNS = 20
 const BUBBLE_MS = 14_000
+// The size of the shaded bear above the prompt on the desktop, in pixels.
+const FIGURE_WIDTH = 46
+const FIGURE_HEIGHT = 40
 // He keeps quiet this long after a comment, then joins in on some requests.
 const REST_MS = 2 * 60_000
 const LONG_TURN_MS = 3 * 60_000
@@ -470,7 +474,8 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
-    if (e.surface !== 'terminal' && e.surface !== 'desktop') {
+    // On the desktop he sits above the prompt instead, drawn in 3D.
+    if (e.surface !== 'terminal') {
       return next(e)
     }
 
@@ -522,6 +527,35 @@ export const register: Register = on => {
             height={BEAR_ROWS}
           />
         </Box>
+      </Box>
+    )
+  })
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== 'desktop' || e.props.hasSurvey || (await read($, isHidden))) {
+      return next(e)
+    }
+
+    const { Box, Button, Svg, Text } = $.ui.resolve(e)
+    const said = await read($, bubble)
+    const color = (await read($, isBright)) ? BRIGHT : BURGUNDY
+
+    return (
+      <Box flexDirection="row" justifyContent="flex-end" alignItems="flex-end" columnGap={1}>
+        {said !== null && (
+          <Box borderStyle="round" borderColor={color} backgroundColor={BURGUNDY} paddingX={1}>
+            <Text color="#FFFFFF" wrap="wrap">{said.text}</Text>
+          </Box>
+        )}
+        <Button
+          key="figure"
+          plain
+          label="Poke Gutsy Bear"
+          onPress={async () => {
+            await say($, nextMeme(await $.clock.now()))
+          }}
+        >
+          <Svg source={FIGURE} alt="Gutsy the Chocolate Bear" width={FIGURE_WIDTH} height={FIGURE_HEIGHT} />
+        </Button>
       </Box>
     )
   })

@@ -16,10 +16,76 @@ export const ART = [
   '     \\_____/',
 ] as const
 
-// Parts with a colour of their own; the rest takes the bear's. Only the pupils
-// are white, so his eyes keep their outline on a light background.
-const PAINT: Record<string, string> = { o: '#FFFFFF', ':': '#E8B008', '.': '#E8B008' }
-const PARTS = /(o|[:.]+)/
+// What he looks like: the Chocolate Bear's face, two pixels to a cell, one above
+// the other. ART above is still what Claude Chat prints.
+const INK: Record<string, string> = {
+  B: '#5A2A12', // chocolate
+  D: '#2A1208', // inside the ears, and closed eyes
+  W: '#F3E6C2', // white chocolate
+  P: '#120608', // pupils, nose and mouth
+  Y: '#F2C230', // muzzle
+}
+
+export const FACE = [
+  '.BBBB.........BBBB.',
+  'BBDDBB.......BBDDBB',
+  'BBDDBBBBBBBBBBBDDBB',
+  '.BBBBBBBBBBBBBBBBB.',
+  '.BBBBBBBBBBBBBBBBB.',
+  '.BBWWWBBBBBBBWWWBB.',
+  'BBBWPPBBBBBBBPPWBBB',
+  'BBBWPPBBBBBBBPPWBBB',
+  'BBBBBBBYYYYYBBBBBBB',
+  'BBBBBYYYPPPYYYBBBBB',
+  'BBBBYYYYYPYYYYYBBBB',
+  '.BBBYYPYYYYYPYYBBB.',
+  '.BBBYYYPPPPPYYYBBB.',
+  '..BBBYYYYYYYYYBBB..',
+  '...BBBBYYYYYBBBB...',
+  '.....BBBBBBBBB.....',
+] as const
+
+type Run = { text: string; color?: string; backgroundColor?: string }
+
+// One cell shows the pixel above and the pixel below it. An empty one is left
+// unpainted, so whatever background he is on shows through.
+const cellOf = (top: string, bottom: string): Run => {
+  const above = INK[top]
+  const below = INK[bottom]
+  if (above === below) {
+    return above === undefined ? { text: ' ' } : { text: ' ', backgroundColor: above }
+  }
+  if (above === undefined) {
+    return { text: '▄', color: below }
+  }
+  return { text: '▀', color: above, backgroundColor: below }
+}
+
+export const draw = (isBlinking: boolean, isOpen: boolean): Run[][] => {
+  const pixels = FACE.map((line, y) => {
+    if (isBlinking && y >= 5 && y <= 7) {
+      return line.replace(/[WP]/g, y === 6 ? 'D' : 'B')
+    }
+    // His mouth opens under the smile while he is heard.
+    return isOpen && y === 13 ? line.slice(0, 7) + 'PPPPP' + line.slice(12) : line
+  })
+
+  return Array.from({ length: pixels.length / 2 }, (_, row) => {
+    const runs: Run[] = []
+    const top = pixels[row * 2] ?? ''
+    const bottom = pixels[row * 2 + 1] ?? ''
+    for (let x = 0; x < top.length; x += 1) {
+      const cell = cellOf(top.charAt(x), bottom.charAt(x))
+      const last = runs[runs.length - 1]
+      if (last && last.color === cell.color && last.backgroundColor === cell.backgroundColor) {
+        last.text += cell.text
+      } else {
+        runs.push(cell)
+      }
+    }
+    return runs
+  })
+}
 
 type Props = { color: string; mouth: Mouth }
 type State = { wiggle: number; isBlinking: boolean; isOpen: boolean }
@@ -89,23 +155,19 @@ export default function Bear(props: Props, surface: ClientSurface<State>) {
 
   const wiggle = surface.state?.wiggle ?? 0
   const pad = !surface.isMotionReduced && wiggle % 2 === 1 ? ' ' : ''
-  // Closed eyes are blank, so whatever background he is on shows through.
-  const isBlinking = !surface.isMotionReduced && surface.state?.isBlinking
-  const eye = isBlinking ? ' ' : 'o'
-  const isOpen = !surface.isMotionReduced && surface.state?.isOpen
+  const isBlinking = !surface.isMotionReduced && surface.state?.isBlinking === true
+  const isOpen = !surface.isMotionReduced && surface.state?.isOpen === true
 
   return (
     <Box flexDirection="column" width={19} height={ART.length}>
-      {ART.map(line => (
-        <Text color={props.color} bold wrap="truncate">
+      {draw(isBlinking, isOpen).map(runs => (
+        <Text wrap="truncate">
           {pad}
-          {(isOpen ? line.replace('(_)', '(-)') : line).split(PARTS).map(part =>
-            part.charAt(0) in PAINT ? (
-              <Text color={PAINT[part.charAt(0)]}>{part === 'o' ? eye : part}</Text>
-            ) : (
-              part
-            ),
-          )}
+          {runs.map(run => (
+            <Text color={run.color} backgroundColor={run.backgroundColor}>
+              {run.text}
+            </Text>
+          ))}
         </Text>
       ))}
     </Box>

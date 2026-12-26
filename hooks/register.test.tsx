@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { ART } from './bear'
+import { ART, FACE } from './bear'
 import {
   CALLED,
   CHIEF_LINES,
@@ -42,6 +42,18 @@ const cell = (
     },
   }) as const
 
+const above = () =>
+  ({
+    plugin: 'gutsy-bear',
+    component: 'AbovePrompt',
+    surface: 'desktop',
+    requestId: 'above',
+    props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 30, columns: 120, view: {} },
+  }) as const
+
+const seat = (surface: 'terminal' | 'desktop') =>
+  surface === 'desktop' ? above() : cell(surface)
+
 const typed = (args: string) =>
   ({
     command: 'bear',
@@ -63,13 +75,17 @@ for (const surface of ['terminal', 'desktop'] as const) {
     on('session.start', (_, e) => ({ cwd: e.cwd }))
     await $.session.start(START)
 
-    const ui = await $.ui.mount(cell(surface))
+    const ui = await $.ui.mount(seat(surface))
     expect(await ui.find({ type: 'Text', text: /crush/ })).toBe(undefined)
 
     const seen = new Set<string>()
     for (let i = 0; i < MEMES.length; i += 1) {
-      await ui.pointer({ type: 'down', x: 5, y: 3, button: 'left' })
-      await ui.pointer({ type: 'up', x: 5, y: 3, button: 'left' })
+      if (surface === 'desktop') {
+        await ui.press({ key: 'figure' })
+      } else {
+        await ui.pointer({ type: 'down', x: 5, y: 3, button: 'left' })
+        await ui.pointer({ type: 'up', x: 5, y: 3, button: 'left' })
+      }
       const texts = await ui.findAll({ type: 'Text' })
       const said = texts.map(t => t.text).find(t => MEMES.includes(t))
       expect(said === undefined).toBe(false)
@@ -85,17 +101,20 @@ for (const surface of ['terminal', 'desktop'] as const) {
   })
 }
 
-test('he has white eyes and a yellow nose, and the drawing is unchanged', async ($, on) => {
+test('his face is the Chocolate Bear: white eyes and a yellow muzzle', async ($, on) => {
   mock.clock(on)
   mock.store(on)
-  for (const surface of ['terminal', 'desktop'] as const) {
+  expect(FACE.every(line => line.length === 19)).toBe(true)
+  expect(FACE.length).toBe(ART.length * 2)
+  for (const surface of ['terminal'] as const) {
     const ui = await $.ui.mount(cell(surface))
-    const texts = await ui.findAll({ type: 'Text', in: 'bear' })
-    const painted = (color: string) =>
-      texts.filter(t => t.props.color === color).map(t => t.text)
-    expect(painted('#FFFFFF')).toEqual(['o', 'o'])
-    expect(painted('#E8B008')).toEqual(['.:::.', ':', ':'])
-    expect(painted('#800020')).toEqual([...ART])
+    const painted = (await ui.findAll({ type: 'Text', in: 'bear' })).flatMap(t => [
+      t.props.color,
+      t.props.backgroundColor,
+    ])
+    for (const colour of ['#5A2A12', '#F3E6C2', '#F2C230', '#120608']) {
+      expect(painted.includes(colour)).toBe(true)
+    }
     await ui.unmount()
   }
 })
@@ -103,13 +122,15 @@ test('he has white eyes and a yellow nose, and the drawing is unchanged', async 
 test('he blinks for 0.2 seconds, every 5 to 10 seconds', async ($, on) => {
   mock.clock(on)
   mock.store(on)
-  for (const surface of ['terminal', 'desktop'] as const) {
+  for (const surface of ['terminal'] as const) {
     const ui = await $.ui.mount(cell(surface))
+    // 'oo' while his eyes show their whites, '  ' while they are shut.
     const eyes = async () =>
-      (await ui.findAll({ type: 'Text', in: 'bear' }))
-        .filter(t => t.props.color === '#FFFFFF')
-        .map(t => t.text)
-        .join('')
+      (await ui.findAll({ type: 'Text', in: 'bear' })).some(
+        t => t.props.color === '#F3E6C2' || t.props.backgroundColor === '#F3E6C2',
+      )
+        ? 'oo'
+        : '  '
     const blinks: number[] = []
     // One look past the minute, so a blink that starts right on it is seen whole.
     for (let ms = 100; ms <= 60_100; ms += 100) {
@@ -142,7 +163,7 @@ test('he blinks for 0.2 seconds, every 5 to 10 seconds', async ($, on) => {
 test('he still shows with no gutter beside the prompt', async ($, on) => {
   mock.clock(on)
   mock.store(on)
-  const ui = await $.ui.mount(cell('desktop', 0))
+  const ui = await $.ui.mount(cell('terminal', 0))
   expect((await ui.find({ type: 'Client' })) === undefined).toBe(false)
   await ui.unmount()
 })
@@ -154,7 +175,7 @@ test('the meme is solid and to his left, or above him when narrow', async ($, on
     [120, 'row'],
     [30, 'column'],
   ] as const) {
-    const ui = await $.ui.mount(cell('desktop', 0, columns))
+    const ui = await $.ui.mount(cell('terminal', 0, columns))
     await ui.pointer({ type: 'down', x: 5, y: 3, button: 'left' })
     const boxes = await ui.findAll({ type: 'Box' })
     const float = boxes.find(b => b.props.position === 'absolute')
@@ -181,13 +202,13 @@ test('/bear pokes, hides, wakes and lists', async ($, on) => {
   expect(MEMES.includes((poke.text ?? '').replace('Gutsy Bear: ', ''))).toBe(true)
 
   await $.command.run(typed('off'))
-  let ui = await $.ui.mount(cell('desktop'))
-  expect(await ui.find({ type: 'Client' })).toBe(undefined)
+  let ui = await $.ui.mount(above())
+  expect(await ui.find({ type: 'Svg' })).toBe(undefined)
   await ui.unmount()
 
   await $.command.run(typed('on'))
-  ui = await $.ui.mount(cell('desktop'))
-  expect((await ui.find({ type: 'Client' })) === undefined).toBe(false)
+  ui = await $.ui.mount(above())
+  expect((await ui.find({ type: 'Svg' })) === undefined).toBe(false)
   await ui.unmount()
 
   const list = await $.command.run(typed('list'))
@@ -267,7 +288,7 @@ test('he remarks on some requests, and only the person\'s', async ($, on) => {
     }
   })
   await $.session.start(START)
-  const ui = await $.ui.mount(cell('desktop'))
+  const ui = await $.ui.mount(above())
 
   const requests = async (
     text: string,
@@ -337,7 +358,7 @@ test('he answers every time somebody writes his name', async ($, on) => {
     }
   })
   await $.session.start(START)
-  const ui = await $.ui.mount(cell('desktop'))
+  const ui = await $.ui.mount(above())
 
   // With or without what a Chinook word in it means.
   const isReadyMade = (line = '') =>
@@ -403,17 +424,17 @@ test('his mouth moves only while he is heard, as the sound does', async ($, on) 
   })
   await $.session.start(START)
 
-  for (const surface of ['terminal', 'desktop'] as const) {
+  for (const surface of ['terminal'] as const) {
     marks = [`mouth:${moves.slice(0, 5)}`, `${moves.slice(5)}\r\n`]
     const ui = await $.ui.mount(cell(surface))
     const watch = async (looks: number) => {
       let seen = ''
       for (let i = 0; i < looks; i += 1) {
         await ui.advance(80)
-        const lines = (await ui.findAll({ type: 'Text', in: 'bear' })).map(t => t.text)
-        const lips = lines.find(t => /\([-_]\)/.test(t)) ?? ''
-        expect(lines.includes(lips.replace('(-)', '(_)'))).toBe(lips.includes('(_)'))
-        seen += lips.includes('(-)') ? '-' : '_'
+        const isOpen = (await ui.findAll({ type: 'Text', in: 'bear' })).some(
+          t => t.props.backgroundColor === '#120608' && t.text === '     ',
+        )
+        seen += isOpen ? '-' : '_'
       }
       return seen
     }
@@ -594,7 +615,7 @@ test('he says what a word is Chinook for, the first time only', async ($, on) =>
     return { value: { isAnswered: true as const, text, usage } }
   })
   await $.session.start(START)
-  const ui = await $.ui.mount(cell('desktop'))
+  const ui = await $.ui.mount(above())
   const said: string[] = []
   for (let i = 0; i < 500; i += 1) {
     if (i === 250) {
@@ -641,7 +662,7 @@ test('the Chief is answered for in written lines, never by the model', async ($,
     return { value: { isAnswered: true as const, text: 'A joke.', usage } }
   })
   await $.session.start(START)
-  const ui = await $.ui.mount(cell('desktop'))
+  const ui = await $.ui.mount(above())
   for (const text of [
     'Gutsy, who is Chief Skuhm-heest?',
     'Who is Skuhm-heest?',
@@ -728,7 +749,7 @@ test('P, Pp and poke the bear are pokes he answers himself', async ($, on) => {
   })
   on('session.redact', (_, e) => ({ value: e.text }))
   await $.session.start(START)
-  const ui = await $.ui.mount(cell('desktop'))
+  const ui = await $.ui.mount(above())
   for (const text of ['P', 'pp', 'Pp', 'poke', 'Poke the bear', 'poke the bear!']) {
     const sent = await $.prompt.submit({ text, origin: { kind: 'composer' }, wait: false })
     const joke = (sent.drop ?? '').replace('Gutsy Bear: ', '')

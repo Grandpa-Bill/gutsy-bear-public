@@ -1,6 +1,8 @@
 # Gutsy Bear
 
-Gutsy Bear is a small ASCII bear who sits beside the message box in Claude Code.
+Gutsy Bear is a small Chocolate Bear who keeps you company in Claude Code. In the
+desktop app his face sits above the message box; in the terminal he sits beside it,
+drawn in coloured text cells.
 Poke him and he tells you a joke about grapes, sauce, gladiators or bear life.
 He also reads over your shoulder and makes a remark about some of your requests.
 Write "Gutsy" in a message and he answers.
@@ -46,8 +48,8 @@ Code first. In the terminal he needs fullscreen mode (`/tui fullscreen`).
 | Write or dictate "Gutsy" anywhere in a message | He answers, every time. Claude still gets your message as usual. |
 | `/bear off` and `/bear on` | Hibernate and wake up |
 | `/bear quiet` and `/bear chatty` | Stop and restart his remarks on your requests. He still answers a poke, and his name with a ready-made line. |
-| `/bear voice on` and `/bear voice off` | Say his lines out loud too. On Windows he has a gruff voice of his own; elsewhere he borrows the computer's. His mouth moves as he talks. Off to start with. |
-| `/bear bright` and `/bear burgundy` | A lighter colour for dark backgrounds, and back |
+| `/bear voice on` and `/bear voice off` | Say his lines out loud too. On Windows he has a gruff voice of his own; elsewhere he borrows the computer's. In the terminal his mouth moves as he talks. Off to start with. |
+| `/bear bright` and `/bear burgundy` | A lighter colour for his speech bubble outline, and back |
 | `/bear list` | Every joke he knows |
 
 ## Use him in Claude Chat
