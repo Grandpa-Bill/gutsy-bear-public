@@ -64,7 +64,7 @@ Chat can't run the Claude Code version, so there is a smaller one for it.
    **Upload a skill**, and choose the zip. Menu names may differ a little.
 
 Then start a new chat and say "poke the bear" (or just "p"), ask Gutsy something by name, or
-say "live bear" for one in colour that you can click. In Chat he appears only
+say "live bear" for his chocolate face, which you can click. In Chat he appears only
 when called, and he has no voice. To get new jokes, download the zip again and
 upload it.
 

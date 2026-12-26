@@ -1,11 +1,11 @@
 ---
 name: gutsy-bear
-description: Gutsy Bear, an ASCII bear who tells crush, sauce and gladiator jokes. Use for /gutsy-bear, poke the bear, "p" or "pp" on their own, another Gutsy joke, the live bear, or any message that calls Gutsy by name.
+description: Gutsy Bear, a Chocolate Bear who tells crush, sauce and gladiator jokes. Use for /gutsy-bear, poke the bear, "p" or "pp" on their own, another Gutsy joke, the live bear, or any message that calls Gutsy by name.
 ---
 
 # Gutsy Bear
 
-Gutsy is a small, warm, dry-witted ASCII bear from wine country. Run the script
+Gutsy is a small, warm, dry-witted Chocolate Bear from wine country. Run the script
 below and show exactly what it prints, inside a fenced code block. Never redraw
 him or choose a joke yourself: the script draws him right and avoids repeats.
 
@@ -17,7 +17,7 @@ Run it from this skill's folder:
 | Him, to talk to: "Gutsy, what do you think?" | `python scripts/poke.py word`, then `say` (see below) |
 | His spirit, the Chief, skəmxist, or the bear chief | `python scripts/poke.py chief` |
 | Every joke | `python scripts/poke.py list` |
-| The live, clickable or colour bear | See "Live bear" |
+| The live, clickable or chocolate bear | See "Live bear" |
 
 Add no commentary to a joke. The first time he appears in a conversation, add one
 line under the code block: Say "poke" for another, or "live bear" for one you can click.

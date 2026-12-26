@@ -12,11 +12,20 @@ const load = name => import(pathToFileURL(path.join(hooks, name)))
 
 const { MEMES, CHRISTMAS, JANUARY, CHIEF_LINES } = await load('memes.ts')
 const { LOCAL_WORDS } = await load('remark.ts')
-const art = /ART = (\[[\s\S]*?\]) as const/.exec(
-  readFileSync(path.join(hooks, 'bear.tsx'), 'utf8'),
-)[1]
+const { FIGURE } = await load('figure.ts')
+// Chat prints in a code block, with no colour, so this is the face in text.
+const ART = String.raw`
+  .--.           .--.
+ ( () )_________( () )
+  /                 \
+ |    (o)     (o)    |
+ |      .-----.      |
+ |     (  (_)  )     |
+  \     '-\_/-'     /
+   '._____________.'
+`.split('\n').slice(1, -1)
 const lines = {
-  art: new Function(`return ${art}`)(),
+  art: ART,
   jokes: MEMES,
   christmas: CHRISTMAS,
   january: JANUARY,
@@ -25,11 +34,12 @@ const lines = {
 }
 
 writeFileSync(path.join(here, 'src/assets/lines.json'), JSON.stringify(lines, null, 1))
-const { art: a, jokes, christmas, january } = lines
-const inPage = JSON.stringify({ art: a, jokes, christmas, january }).replaceAll('<', '\\u003c')
+const { jokes, christmas, january } = lines
+const inPage = JSON.stringify({ jokes, christmas, january }).replaceAll('<', '\\u003c')
 writeFileSync(
   path.join(here, 'src/assets/gutsy.html'),
-  readFileSync(path.join(here, 'live.html'), 'utf8').replace('/*LINES*/null', () => inPage),
+  readFileSync(path.join(here, 'live.html'), 'utf8').replace('/*LINES*/null', () => inPage)
+    .replace('<!--FIGURE-->', () => FIGURE),
 )
 const out = path.resolve(process.argv[2] ?? path.join(here, 'gutsy-bear.zip'))
 execFileSync('python', ['-c', `
